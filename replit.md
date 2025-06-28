@@ -1,0 +1,89 @@
+# Music Queue Application
+
+## Overview
+
+This is a collaborative music queueing application that allows users to create or join music rooms and manage a shared queue in real-time. The application features a host mode for room creators and a guest mode for participants, with real-time synchronization via WebSockets.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React with TypeScript
+- **Routing**: Wouter for client-side routing
+- **State Management**: React hooks with TanStack Query for API state management
+- **UI Framework**: shadcn/ui components built on Radix UI primitives
+- **Styling**: Tailwind CSS with CSS variables for theming
+- **Build Tool**: Vite with React plugin
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **WebSocket**: Native WebSocket server for real-time communication
+- **Database**: PostgreSQL with Drizzle ORM
+- **Data Storage**: Neon Database (serverless PostgreSQL)
+- **Session Management**: Connect-pg-simple for PostgreSQL session storage
+
+### Key Components
+
+#### Database Schema
+- **Rooms**: Store room information with unique 4-digit codes and host identification
+- **Queue Items**: Store song requests with position tracking and requester information
+
+#### WebSocket Communication
+- Real-time messaging for queue updates, user count changes, and error handling
+- Connection management with automatic reconnection logic
+- Room-based message broadcasting
+
+#### Storage Layer
+- Abstract storage interface with in-memory implementation for development
+- Prepared for PostgreSQL integration via Drizzle ORM
+- Support for room management and queue operations
+
+## Data Flow
+
+1. **Room Creation**: Host creates a room, receives unique 4-digit code
+2. **Guest Joining**: Guests join using room code via WebSocket connection
+3. **Queue Management**: Users add songs from predefined list to shared queue
+4. **Real-time Updates**: All room participants receive instant updates via WebSocket
+5. **Connection Monitoring**: Client-side connection status with automatic reconnection
+
+## External Dependencies
+
+### Core Dependencies
+- **@neondatabase/serverless**: Serverless PostgreSQL client
+- **drizzle-orm**: Type-safe ORM for database operations
+- **@tanstack/react-query**: Server state management
+- **ws**: WebSocket library for real-time communication
+
+### UI Dependencies
+- **@radix-ui/***: Comprehensive set of UI primitives
+- **tailwindcss**: Utility-first CSS framework
+- **class-variance-authority**: Type-safe variant API for components
+- **lucide-react**: Icon library
+
+### Development Tools
+- **vite**: Fast build tool and dev server
+- **typescript**: Type safety across the stack
+- **drizzle-kit**: Database migration and introspection tool
+
+## Deployment Strategy
+
+### Build Process
+- Client builds to `dist/public` directory
+- Server builds using esbuild with Node.js target
+- Static assets served from client build directory
+
+### Environment Configuration
+- Database connection via `DATABASE_URL` environment variable
+- Development mode with Vite dev server and hot reload
+- Production mode serves static files through Express
+
+### PWA Features
+- Service worker for offline capability
+- Web app manifest for mobile installation
+- Responsive design for mobile and desktop
+
+## Changelog
+- June 28, 2025. Initial setup
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
