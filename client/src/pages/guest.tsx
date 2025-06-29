@@ -26,7 +26,15 @@ export default function Guest() {
   const [currentRoom, setCurrentRoom] = useState<string | null>(null);
   const [isJoining, setIsJoining] = useState(false);
   const [myRequests, setMyRequests] = useState<Set<string>>(new Set());
+  const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
+
+  // Fetch music library
+  const { data: musicLibrary = fallbackSongs, isLoading: libraryLoading } = useQuery({
+    queryKey: ["/api/music/library"],
+    enabled: !!currentRoom, // Only fetch when in a room
+    refetchOnWindowFocus: false,
+  });
 
   useEffect(() => {
     wsManager.connect();
@@ -86,10 +94,10 @@ export default function Guest() {
     setIsJoining(false);
   };
 
-  const addToQueue = (songTitle: string, songArtist: string) => {
+  const addToQueue = (song: Song) => {
     if (!currentRoom) return;
 
-    const requestKey = `${songTitle} - ${songArtist}`;
+    const requestKey = `${song.title} - ${song.artist}`;
     if (myRequests.has(requestKey)) {
       toast({
         title: "Already Requested",
@@ -102,8 +110,11 @@ export default function Guest() {
     wsManager.send({
       type: "add_to_queue",
       roomCode: currentRoom,
-      songTitle,
-      songArtist,
+      songTitle: song.title,
+      songArtist: song.artist,
+      songAlbum: song.album,
+      filePath: song.filePath,
+      duration: song.duration,
       requestedBy: userName,
     });
 
@@ -112,7 +123,7 @@ export default function Guest() {
 
     toast({
       title: "Song Added",
-      description: `${songTitle} has been added to the queue`,
+      description: `${song.title} has been added to the queue`,
     });
   };
 
@@ -184,38 +195,84 @@ export default function Guest() {
       <Card className="mb-6">
         <CardContent className="pt-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Available Songs</h2>
+            <h2 className="text-lg font-semibold text-gray-900">Music Library</h2>
             <Button onClick={leaveRoom} variant="outline" size="sm">
               Leave Room
             </Button>
           </div>
 
-          <div className="space-y-3">
-            {availableSongs.map((song) => {
-              const requestKey = `${song.title} - ${song.artist}`;
-              const isRequested = myRequests.has(requestKey);
-              
-              return (
-                <div
-                  key={requestKey}
-                  className="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
-                >
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900">{song.title}</p>
-                    <p className="text-sm text-gray-600">{song.artist}</p>
-                  </div>
-                  <Button
-                    onClick={() => addToQueue(song.title, song.artist)}
-                    disabled={isRequested}
-                    className="min-h-[48px]"
-                    variant={isRequested ? "secondary" : "default"}
-                  >
-                    {isRequested ? "Added" : "Add"}
-                  </Button>
-                </div>
-              );
-            })}
+          {/* Search Bar */}
+          <div className="relative mb-4">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Input
+              type="text"
+              placeholder="Search songs, artists, albums..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 min-h-[48px]"
+            />
           </div>
+
+          {libraryLoading ? (
+            <div className="text-center py-8 text-gray-500">
+              <p>Loading music library...</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {musicLibrary
+                .filter((song: Song) => {
+                  if (!searchQuery) return true;
+                  const query = searchQuery.toLowerCase();
+                  return (
+                    song.title.toLowerCase().includes(query) ||
+                    song.artist.toLowerCase().includes(query) ||
+                    (song.album && song.album.toLowerCase().includes(query))
+                  );
+                })
+                .map((song: Song) => {
+                  const requestKey = `${song.title} - ${song.artist}`;
+                  const isRequested = myRequests.has(requestKey);
+                  
+                  return (
+                    <div
+                      key={requestKey}
+                      className="flex items-center justify-between p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+                    >
+                      <div className="flex-1">
+                        <p className="font-medium text-gray-900">{song.title}</p>
+                        <p className="text-sm text-gray-600">{song.artist}</p>
+                        {song.album && (
+                          <p className="text-xs text-gray-500">{song.album}</p>
+                        )}
+                      </div>
+                      <Button
+                        onClick={() => addToQueue(song)}
+                        disabled={isRequested}
+                        className="min-h-[48px]"
+                        variant={isRequested ? "secondary" : "default"}
+                      >
+                        {isRequested ? "Added" : "Add"}
+                      </Button>
+                    </div>
+                  );
+                })}
+              
+              {musicLibrary.filter((song: Song) => {
+                if (!searchQuery) return true;
+                const query = searchQuery.toLowerCase();
+                return (
+                  song.title.toLowerCase().includes(query) ||
+                  song.artist.toLowerCase().includes(query) ||
+                  (song.album && song.album.toLowerCase().includes(query))
+                );
+              }).length === 0 && (
+                <div className="text-center py-8 text-gray-500">
+                  <p>No songs found</p>
+                  {searchQuery && <p className="text-sm mt-1">Try a different search term</p>}
+                </div>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
 
