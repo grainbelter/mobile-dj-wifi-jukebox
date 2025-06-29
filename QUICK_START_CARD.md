@@ -9,20 +9,30 @@
 
 ### 🎵 START PARTY
 1. **Open Mobile DJ app**
-2. **Tap "Host Music"**
-3. **Share room code** (4 digits) + IP address
-4. **Connect to speakers** (3.5mm cable or Bluetooth)
+2. **Choose connection mode**:
+   - **WiFi Network** (recommended) - join same WiFi
+   - **WiFi Hotspot** - create your own network
+3. **Tap "Start Server"**
+4. **Share connection info** (see below)
+5. **Connect to speakers** (3.5mm cable or Bluetooth)
 
 ---
 
 ## For Guests (Anyone with WiFi)
 
 ### 📱 JOIN PARTY
-1. **Connect to same WiFi** as host
-2. **Open web browser** (any device)
-3. **Go to host's IP address** (they'll share this)
-4. **Enter room code** OR use "Discover Jukebox"
-5. **Browse music** → Add songs → Vote!
+
+**WiFi Network Mode:**
+1. **Connect to same WiFi** as host  
+2. **Open web browser** → Go to host's IP address
+3. **Enter room code** OR use "Discover Jukebox"
+
+**WiFi Hotspot Mode:**
+1. **Connect to host's hotspot** (name & password provided)
+2. **Open web browser** → Go to 192.168.43.1:8080  
+3. **Enter room code**
+
+**Then:** Browse music → Add songs → Vote!
 
 ---
 

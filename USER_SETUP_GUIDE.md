@@ -132,7 +132,7 @@ Mobile DJ offers two ways to share music with guests:
 - **Test volume levels** before guests arrive
 - **Have backup cable** in case of connection issues
 
-## Step 6: Guest Instructions
+## Step 7: Guest Instructions
 
 ### For Your Guests
 Share these simple steps with people who want to add songs:
