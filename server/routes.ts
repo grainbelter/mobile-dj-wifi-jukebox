@@ -167,6 +167,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 id: item.id,
                 songTitle: item.songTitle,
                 songArtist: item.songArtist,
+                songAlbum: item.songAlbum,
+                filePath: item.filePath,
+                duration: item.duration,
                 requestedBy: item.requestedBy,
                 position: item.position,
               }))
@@ -199,6 +202,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
               roomId: room.id,
               songTitle: message.songTitle,
               songArtist: message.songArtist,
+              songAlbum: message.songAlbum,
+              filePath: message.filePath,
+              duration: message.duration,
               requestedBy: message.requestedBy,
               position: nextPosition,
             });
@@ -212,6 +218,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 id: item.id,
                 songTitle: item.songTitle,
                 songArtist: item.songArtist,
+                songAlbum: item.songAlbum,
+                filePath: item.filePath,
+                duration: item.duration,
                 requestedBy: item.requestedBy,
                 position: item.position,
               }))

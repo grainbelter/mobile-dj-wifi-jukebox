@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { wsManager } from "@/lib/websocket";
-import { availableSongs } from "@/lib/songs";
+import { fallbackSongs, Song } from "@/lib/songs";
 import { WSMessage } from "@shared/schema";
 import { ConnectionStatus } from "@/components/ui/connection-status";
 import { useToast } from "@/hooks/use-toast";
+import { Search } from "lucide-react";
 
 interface QueueItem {
   id: number;

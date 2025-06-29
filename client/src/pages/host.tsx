@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -8,12 +8,33 @@ import { wsManager } from "@/lib/websocket";
 import { Room, QueueItem, WSMessage } from "@shared/schema";
 import { ConnectionStatus } from "@/components/ui/connection-status";
 import { useToast } from "@/hooks/use-toast";
+import { MusicPlayer } from "@/components/music-player";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { Scan } from "lucide-react";
 
 export default function Host() {
   const [room, setRoom] = useState<Room | null>(null);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [userCount, setUserCount] = useState(0);
   const { toast } = useToast();
+
+  // Music library scanning mutation
+  const scanMutation = useMutation({
+    mutationFn: () => apiRequest("/api/music/scan", { method: "POST" }),
+    onSuccess: (data: any) => {
+      toast({
+        title: "Library Scanned",
+        description: `Found ${data.count} music files`,
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Scan Failed",
+        description: "Could not scan music library",
+        variant: "destructive",
+      });
+    },
+  });
 
   // Create room on component mount
   const { data: createdRoom, isLoading } = useQuery({
@@ -132,16 +153,40 @@ export default function Host() {
             <span className="text-4xl font-bold tracking-wider">{room.code}</span>
           </div>
           <p className="text-sm text-gray-600 mb-3">Share this code with your guests</p>
-          <Button 
-            variant="secondary" 
-            size="sm"
-            onClick={copyRoomCode}
-            className="min-h-[48px]"
-          >
-            Copy Code
-          </Button>
+          <div className="flex space-x-2">
+            <Button 
+              variant="secondary" 
+              size="sm"
+              onClick={copyRoomCode}
+              className="min-h-[48px] flex-1"
+            >
+              Copy Code
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => scanMutation.mutate()}
+              disabled={scanMutation.isPending}
+              className="min-h-[48px]"
+            >
+              <Scan className="w-4 h-4 mr-2" />
+              {scanMutation.isPending ? "Scanning..." : "Load Music"}
+            </Button>
+          </div>
         </CardContent>
       </Card>
+
+      {/* Music Player */}
+      <MusicPlayer 
+        queue={queue} 
+        onNext={() => {
+          // TODO: Implement queue advance functionality
+          toast({
+            title: "Next Song",
+            description: "Advanced to next song in queue",
+          });
+        }}
+      />
 
       {/* Current Queue */}
       <Card className="mb-6">
