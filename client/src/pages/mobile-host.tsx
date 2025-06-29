@@ -12,7 +12,8 @@ import { wsManager } from '@/lib/websocket';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
-import { Wifi, Users, Music, Smartphone, Volume2, FileMusic, Settings } from 'lucide-react';
+import { Wifi, Users, Music, Smartphone, Volume2, FileMusic, Settings, WifiOff, Radio } from 'lucide-react';
+import { wifiHotspotManager } from '@/lib/wifi-hotspot';
 
 interface QueueItem {
   id: string;
@@ -33,6 +34,9 @@ export default function MobileHost() {
   const [roomCode, setRoomCode] = useState('');
   const [networkInfo, setNetworkInfo] = useState({ ip: '', ssid: '' });
   const [connectedGuests, setConnectedGuests] = useState(0);
+  const [connectionMode, setConnectionMode] = useState<'wifi' | 'hotspot'>('wifi');
+  const [isHotspotActive, setIsHotspotActive] = useState(false);
+  const [hotspotConfig, setHotspotConfig] = useState<{ ssid: string; password: string } | null>(null);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [musicLibrary, setMusicLibrary] = useState<MobileMusic[]>([]);
@@ -106,15 +110,51 @@ export default function MobileHost() {
       });
       return;
     }
-    createRoomMutation.mutate();
+
+    try {
+      // Handle hotspot mode if selected
+      if (connectionMode === 'hotspot') {
+        const config = await wifiHotspotManager.enableHotspot();
+        setHotspotConfig({ ssid: config.ssid, password: config.password });
+        setIsHotspotActive(true);
+        setNetworkInfo({ ip: '192.168.43.1:8080', ssid: config.ssid });
+        
+        toast({
+          title: "Hotspot Setup",
+          description: "Enable WiFi hotspot in your system settings",
+        });
+      } else {
+        // Regular WiFi network mode
+        setNetworkInfo({ ip: '192.168.1.100:8080', ssid: 'WiFi Network' });
+      }
+
+      createRoomMutation.mutate();
+    } catch (error) {
+      toast({
+        title: "Connection setup failed",
+        description: connectionMode === 'hotspot' ? "Could not set up hotspot" : "Network error",
+        variant: "destructive",
+      });
+    }
   };
 
-  const stopServer = () => {
+  const stopServer = async () => {
     setIsServerRunning(false);
     setRoomCode('');
     setConnectedGuests(0);
     setQueue([]);
     wsManager.disconnect();
+
+    // Disable hotspot if it was enabled
+    if (connectionMode === 'hotspot' && isHotspotActive) {
+      try {
+        await wifiHotspotManager.disableHotspot();
+        setIsHotspotActive(false);
+        setHotspotConfig(null);
+      } catch (error) {
+        console.warn('Failed to disable hotspot:', error);
+      }
+    }
   };
 
   // Music and Queue Management
@@ -249,6 +289,52 @@ export default function MobileHost() {
                           Load music library, then start the server
                         </p>
                       </div>
+
+                      {/* Connection Mode Selection */}
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Connection Method:</p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <Button
+                            variant={connectionMode === 'wifi' ? 'default' : 'outline'}
+                            size="sm"
+                            onClick={() => setConnectionMode('wifi')}
+                            className="flex-col h-auto py-3"
+                          >
+                            <Wifi className="h-4 w-4 mb-1" />
+                            <span className="text-xs">WiFi Network</span>
+                            <span className="text-xs text-gray-500">(Recommended)</span>
+                          </Button>
+                          <Button
+                            variant={connectionMode === 'hotspot' ? 'default' : 'outline'}
+                            size="sm"
+                            onClick={() => setConnectionMode('hotspot')}
+                            className="flex-col h-auto py-3"
+                          >
+                            <Radio className="h-4 w-4 mb-1" />
+                            <span className="text-xs">WiFi Hotspot</span>
+                            <span className="text-xs text-gray-500">(No WiFi needed)</span>
+                          </Button>
+                        </div>
+                        
+                        {/* Connection Mode Info */}
+                        <div className="bg-blue-50 dark:bg-blue-950 rounded-lg p-2 text-xs text-blue-700 dark:text-blue-300">
+                          {connectionMode === 'wifi' ? (
+                            <div className="flex items-start gap-2">
+                              <Wifi className="h-3 w-3 mt-0.5 flex-shrink-0" />
+                              <div>
+                                <strong>WiFi Network:</strong> Host and guests connect to same WiFi network. Better range and stability.
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="flex items-start gap-2">
+                              <Radio className="h-3 w-3 mt-0.5 flex-shrink-0" />
+                              <div>
+                                <strong>WiFi Hotspot:</strong> Your phone creates its own network. Works anywhere, but limited range.
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                       
                       {!isLoadingMusic && musicLibrary.length === 0 && (
                         <Button onClick={loadMusicLibrary} className="w-full" variant="outline">
@@ -267,8 +353,8 @@ export default function MobileHost() {
                       
                       {musicLibrary.length > 0 && (
                         <Button onClick={startServer} className="w-full" disabled={createRoomMutation.isPending}>
-                          <Wifi className="h-4 w-4 mr-2" />
-                          {createRoomMutation.isPending ? 'Starting...' : 'Start Music Server'}
+                          {connectionMode === 'wifi' ? <Wifi className="h-4 w-4 mr-2" /> : <Radio className="h-4 w-4 mr-2" />}
+                          {createRoomMutation.isPending ? 'Starting...' : `Start ${connectionMode === 'wifi' ? 'WiFi' : 'Hotspot'} Server`}
                         </Button>
                       )}
                     </div>
@@ -286,14 +372,35 @@ export default function MobileHost() {
 
                       {/* Network Info */}
                       <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3 space-y-2">
+                        <div className="flex justify-between text-sm items-center">
+                          <span className="text-gray-600 dark:text-gray-300">Mode:</span>
+                          <div className="flex items-center gap-1">
+                            {connectionMode === 'wifi' ? <Wifi className="h-3 w-3" /> : <Radio className="h-3 w-3" />}
+                            <span className="font-medium">{connectionMode === 'wifi' ? 'WiFi Network' : 'WiFi Hotspot'}</span>
+                          </div>
+                        </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-600 dark:text-gray-300">Network:</span>
                           <span className="font-medium">{networkInfo.ssid}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-600 dark:text-gray-300">Server:</span>
-                          <span className="font-mono text-xs">{networkInfo.ip}:8080</span>
+                          <span className="font-mono text-xs">{networkInfo.ip}</span>
                         </div>
+                        
+                        {/* Hotspot specific info */}
+                        {connectionMode === 'hotspot' && hotspotConfig && (
+                          <div className="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600 dark:text-gray-300">WiFi Name:</span>
+                              <span className="font-medium">{hotspotConfig.ssid}</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600 dark:text-gray-300">Password:</span>
+                              <span className="font-mono text-xs">{hotspotConfig.password}</span>
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {/* Stats */}

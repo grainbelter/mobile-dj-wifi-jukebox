@@ -65,28 +65,54 @@ This guide shows how to install and set up the Mobile DJ app on your Android pho
 - **Network Access**: Creates local server for guests to connect
 - **Location Services**: Helps with WiFi network detection (no GPS tracking)
 
-## Step 4: Start Your Music Server
+## Step 4: Choose Connection Method
+
+Mobile DJ offers two ways to share music with guests:
+
+### Option 1: WiFi Network Mode (Recommended)
+**Best for:** Home parties, venues with reliable WiFi
+
+**Setup:**
+1. **Connect your phone to WiFi network**
+2. **Tap "WiFi Network" connection mode**
+3. **Start server** - guests join same WiFi network
+4. **Better range and stability**
+
+### Option 2: WiFi Hotspot Mode
+**Best for:** Outdoor events, places without WiFi
+
+**Setup:**
+1. **Tap "WiFi Hotspot" connection mode**
+2. **Start server** - app opens hotspot settings
+3. **Enable WiFi hotspot** in system settings
+4. **Share hotspot name and password** with guests
+
+## Step 5: Start Your Music Server
 
 ### Create Your Room
-1. **Tap "Host Music"** on the main screen
-2. **Wait for music scanning** (may take 1-2 minutes for large collections)
-3. **Your room code appears** (4-digit number like "1234")
-4. **Your IP address shows** (like "192.168.1.100:8080")
+1. **Select connection mode** (WiFi Network or Hotspot)
+2. **Tap "Start Server"**
+3. **Wait for music scanning** (may take 1-2 minutes for large collections)
+4. **Your room code appears** (4-digit number like "1234")
+5. **Your connection info displays**
 
 ### Share Connection Info
-**Two ways for guests to connect:**
 
-**Method 1 - Automatic Discovery:**
-- Guests use "Discover Jukebox" feature
-- Works when on same WiFi network
-- No manual typing required
+**WiFi Network Mode:**
+- Share your **IP address** (like 192.168.1.100:8080) and **room code**
+- Guests connect to same WiFi, then browse to your IP
 
-**Method 2 - Manual Connection:**
-- Share your **IP address** and **room code**
-- Guests enter these in their web browser
-- Works as backup if auto-discovery fails
+**Hotspot Mode:**
+- Share **WiFi hotspot name** (like "MobileDJ-Jukebox")
+- Share **WiFi password** (like "music123")
+- Share **room code** (4-digit number)
+- Guests connect to your hotspot, then browse to 192.168.43.1:8080
 
-## Step 5: Connect to Sound System
+### Guest Connection Methods
+**Auto Discovery:** Guests use "Discover Jukebox" (WiFi network mode only)
+**Manual Entry:** Guests type IP address and room code
+
+## Step 6: Connect to Sound System
 
 ### Wired Connection (Recommended)
 1. **Use 3.5mm audio cable** (headphone jack to AUX input)
