@@ -120,19 +120,45 @@ export class MobileMusicLoader {
         directory: Directory.Documents
       });
 
+      // Try to extract ID3 metadata
+      let metadata = await this.extractID3Metadata(fileUri.uri);
+      
+      if (!metadata) {
+        // Fallback to filename parsing
+        metadata = {
+          title: this.extractTitle(file.name),
+          artist: this.extractArtist(file.name),
+          album: this.extractAlbum(file.name)
+        };
+      }
+
       const musicFile: MobileMusic = {
         id: this.generateId(),
-        title: this.extractTitle(file.name),
-        artist: this.extractArtist(file.name),
-        album: this.extractAlbum(file.name),
+        title: metadata.title || this.extractTitle(file.name),
+        artist: metadata.artist || this.extractArtist(file.name),
+        album: metadata.album || this.extractAlbum(file.name),
         fileName: file.name,
         filePath: fileUri.uri,
+        duration: metadata.duration,
+        albumArt: metadata.albumArt,
         size: file.size
       };
 
       return musicFile;
     } catch (error) {
       console.error('Failed to process audio file:', error);
+      return null;
+    }
+  }
+
+  private async extractID3Metadata(fileUri: string): Promise<any> {
+    try {
+      // For now, return null to use filename parsing
+      // In production, this would use music-metadata or similar library
+      console.log('ID3 metadata extraction placeholder for:', fileUri);
+      return null;
+    } catch (error) {
+      console.warn('ID3 metadata extraction not available:', error);
       return null;
     }
   }
@@ -251,7 +277,7 @@ export class MobileMusicLoader {
     }
   }
 
-  isScanning(): boolean {
+  isScanningLibrary(): boolean {
     return this.isScanning;
   }
 

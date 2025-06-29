@@ -268,5 +268,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Health check endpoint for network discovery
+  app.get('/api/health', (req, res) => {
+    res.json({ 
+      status: 'ok',
+      name: 'Mobile DJ - WiFi Jukebox',
+      version: '1.0.0',
+      service: 'jukebox',
+      rooms: rooms.size
+    });
+  });
+
   return httpServer;
 }

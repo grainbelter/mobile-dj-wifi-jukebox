@@ -1,0 +1,52 @@
+Next Steps for Your Simple Wi-Fi Jukebox Mobile App
+With a working Android APK, host interface, file-system access, and a global distribution guide in place, focus now shifts to two key areas: iOS distribution and seamless local-network discovery. Completing these will make your app truly cross-platform and instantly accessible to guests without manual IP entry.
+
+1. Distribute on iOS (App Store & TestFlight)
+Enroll in the Apple Developer Program ($99/yr).
+
+Build your Capacitor iOS project:
+
+npm install @capacitor/ios && npx cap add ios
+
+npx cap sync && npx cap open ios in Xcode.
+
+Configure your bundle ID, app icons, splash screens, and the new PrivacyInfo.xcprivacy file for file-system access (Filesystem plugin requires NSPrivacyAccessedAPICategoryFileTimestamp).
+
+Archive and validate in Xcode, then upload to App Store Connect.
+
+Enable TestFlight for internal/external testing, manage testers, and gather feedback.
+
+Publish to the App Store once approved.
+
+2. Zero-Configuration LAN Discovery (mDNS)
+Guests shouldn’t need to type an IP address. Use a Capacitor Bonjour/mDNS plugin (e.g., capacitor-zeroconf) to:
+
+Advertise your jukebox service under a .local hostname (e.g., jukebox.local).
+
+Discover the host on the LAN automatically in any web browser.
+
+Optionally, show a friendly name list on the join screen.
+
+3. Minor Polishes & Quality-of-Life Features
+Ensure HTTPS or valid self-signed certificates so modern browsers allow media playback.
+
+Add a “Discover Jukebox” button on the client that lists available .local rooms.
+
+Bundle album art and metadata in your iOS/Android assets using an ID3-tag reader plugin (e.g., music-metadata or jsmediatags).
+
+Test PWA install prompts across Chrome, Firefox, and Safari to maximize guest uptake.
+
+Suggested Task Order
+
+iOS Build & TestFlight (complete by following official Capacitor iOS distribution guide).
+
+Integrate mDNS using capacitor-zeroconf to auto-discover host devices.
+
+Update Client UI with a “Discover Jukebox” modal and friendly host names.
+
+Metadata & Assets: add album-art caching and enhance file-system privacy entries.
+
+Cross-Platform QA: Intensive testing on Android, iOS, macOS, Windows, and Linux browsers.
+
+Completing these steps will deliver a polished, cross-platform mobile jukebox that installs easily on any device, auto-discovers on your local network, and delights users with a seamless experience.
+

@@ -1,27 +1,59 @@
-# Music Queue Server - Distribution Guide
+# Mobile DJ - WiFi Jukebox Distribution Guide
 
-## Creating a Distributable Mobile App
+## Cross-Platform Mobile App Distribution
 
-This guide explains how to build and distribute your Music Queue Server as a downloadable mobile app that anyone can install on their spare phone.
+This guide covers building and distributing your Mobile DJ app for both Android and iOS platforms, with zero-configuration network discovery and professional app store deployment.
+
+## Prerequisites
+
+- **Android**: Android Studio installed
+- **iOS**: Xcode and Apple Developer Account ($99/year)
+- **Network Discovery**: mDNS support for automatic host discovery
 
 ## Build Process
 
-### 1. Prepare for Mobile Build
+### 1. Prepare Cross-Platform Build
 ```bash
 # Build the web application
 npm run build
 
-# Sync with Capacitor
-npx cap sync android
+# Sync with both platforms
+npx cap sync
 
-# Open in Android Studio for final build
+# Build for Android
 npx cap open android
+
+# Build for iOS (macOS only)
+npx cap open ios
 ```
 
-### 2. Android APK Build
-1. **Open Android Studio**: The `npx cap open android` command will launch Android Studio
-2. **Build APK**: Go to Build → Build Bundle(s) / APK(s) → Build APK(s)
-3. **Locate APK**: Find the built APK in `android/app/build/outputs/apk/debug/`
+### 2. Android Distribution
+
+#### APK Build (Direct Distribution)
+1. **Open Android Studio**: `npx cap open android`
+2. **Configure signing**: Create keystore for release builds
+3. **Build APK**: Build → Build Bundle(s) / APK(s) → Build APK(s)
+4. **Locate APK**: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+#### Google Play Store Distribution
+1. **Create Play Console account** ($25 one-time fee)
+2. **Build AAB**: Build → Build Bundle(s) / APK(s) → Build App Bundle(s)
+3. **Upload to Play Console** with app details and screenshots
+4. **Review process**: Usually 1-3 days for approval
+
+### 3. iOS Distribution
+
+#### App Store Distribution
+1. **Apple Developer Account**: Required ($99/year)
+2. **Configure in Xcode**: Set bundle ID, certificates, and provisioning profiles
+3. **Add PrivacyInfo.xcprivacy**: Required for file system access
+4. **Archive and upload**: Product → Archive → Distribute App
+5. **App Store Connect**: Add metadata, screenshots, and submit for review
+
+#### TestFlight Beta Testing
+1. **Upload via Xcode** or Application Loader
+2. **Add beta testers** via email or public link
+3. **Distribute builds** for testing before store submission
 
 ### 3. Distribution Package
 Create a distribution folder with:

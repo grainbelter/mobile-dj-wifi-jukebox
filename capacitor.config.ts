@@ -2,21 +2,32 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.musicqueue.app',
-  appName: 'Music Queue Server',
+  appName: 'Mobile DJ - WiFi Jukebox',
   webDir: 'dist/public',
   server: {
     androidScheme: 'http',
-    allowNavigation: ['*']
+    iosScheme: 'http',
+    allowNavigation: ['*'],
+    hostname: 'app.localhost'
   },
   plugins: {
     Filesystem: {
-      androidRequestAllFilesAccess: true
+      androidRequestAllFilesAccess: true,
+      iosUsesNonExemptEncryption: false
+    },
+    CapacitorHttp: {
+      enabled: true
     }
   },
   android: {
     allowMixedContent: true,
     captureInput: true,
-    webContentsDebuggingEnabled: true
+    webContentsDebuggingEnabled: true,
+    loggingBehavior: 'debug'
+  },
+  ios: {
+    scheme: 'Mobile DJ',
+    contentInset: 'automatic'
   }
 };
 
