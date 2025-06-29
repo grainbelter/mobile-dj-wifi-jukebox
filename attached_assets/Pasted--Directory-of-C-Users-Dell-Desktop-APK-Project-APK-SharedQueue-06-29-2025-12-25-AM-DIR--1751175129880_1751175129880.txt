@@ -1,0 +1,43 @@
+ Directory of C:\Users\Dell\Desktop\APK Project\APK\SharedQueue
+
+06/29/2025  12:25 AM    <DIR>          .
+06/29/2025  12:25 AM    <DIR>          ..
+06/28/2025  07:56 PM    <DIR>          .config
+06/29/2025  12:22 AM    <DIR>          .git
+06/28/2025  06:48 PM                67 .gitignore
+06/28/2025  06:51 PM               676 .replit
+06/28/2025  10:59 PM    <DIR>          android
+06/28/2025  10:43 PM             2,682 ANDROID_STUDIO_TROUBLESHOOTING.md
+06/28/2025  10:59 PM    <DIR>          attached_assets
+06/28/2025  08:59 PM             7,080 BUILD_INSTRUCTIONS.md
+06/28/2025  08:18 PM               716 capacitor.config.ts
+06/28/2025  06:50 PM    <DIR>          client
+06/28/2025  06:48 PM               459 components.json
+06/28/2025  08:24 PM    <DIR>          dist
+06/28/2025  08:19 PM             5,779 DISTRIBUTION.md
+06/28/2025  09:26 PM             2,293 DOWNLOAD_INSTRUCTIONS.md
+06/28/2025  06:48 PM               325 drizzle.config.ts
+06/29/2025  12:17 AM               320 fix-firewall.bat
+06/28/2025  09:25 PM    <DIR>          ios
+06/28/2025  11:07 PM             1,763 MANUAL_APK_BUILD.md
+06/28/2025  07:57 PM             4,025 mobile-server.ts
+06/28/2025  07:56 PM             2,668 mobile-setup.md
+06/28/2025  08:16 PM           397,330 package-lock.json
+06/28/2025  08:16 PM             3,900 package.json
+06/28/2025  06:48 PM                80 postcss.config.js
+06/28/2025  09:22 PM             1,510 QUICK_START_CARD.md
+06/28/2025  09:22 PM             5,295 replit.md
+06/29/2025  12:19 AM             2,066 RUN_LOCAL_SERVER.md
+06/28/2025  08:18 PM    <DIR>          server
+06/28/2025  07:28 PM    <DIR>          shared
+06/28/2025  07:27 PM    <DIR>          songs
+06/28/2025  06:48 PM             2,627 tailwind.config.ts
+06/28/2025  09:26 PM             7,760 TESTING_GUIDE.md
+06/28/2025  07:27 PM    <DIR>          thumbnails
+06/28/2025  06:48 PM               657 tsconfig.json
+06/28/2025  09:21 PM             7,884 USER_SETUP_GUIDE.md
+06/28/2025  06:48 PM               971 vite.config.ts
+              24 File(s)        458,933 bytes
+              13 Dir(s)  16,648,749,056 bytes free
+
+C:\Users\Dell\Desktop\APK Project\APK\SharedQueue>
