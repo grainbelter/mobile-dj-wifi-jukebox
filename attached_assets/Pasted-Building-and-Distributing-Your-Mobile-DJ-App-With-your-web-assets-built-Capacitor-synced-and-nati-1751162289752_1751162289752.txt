@@ -1,0 +1,101 @@
+Building and Distributing Your Mobile DJ App
+With your web assets built, Capacitor synced, and native Android (android/) and iOS (ios/) projects in place, follow these steps to produce signed, distributable binaries.
+
+1. Generate and Use an Android Keystore
+Open a terminal and navigate to your project’s android directory:
+
+text
+cd android
+Create a private signing key store (if you don’t have one already):
+
+text
+keytool -genkeypair \
+  -alias myappkey \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000 \
+  -keystore release-keystore.jks
+When prompted, choose a secure password and enter your app’s details.
+
+In Android Studio, open the project:
+
+text
+npx cap open android
+In Android Studio’s menu, choose Build → Generate Signed Bundle / APK…
+
+Select APK, then click Next.
+
+Under Key store path, select your newly created release-keystore.jks, and enter its password, key alias (myappkey), and key password.
+
+Choose Release build type. Enable both V1 (Jar Signature) and V2 (Full APK Signature).
+
+Click Finish.
+
+Once complete, your signed APK is located at:
+
+text
+android/app/build/outputs/apk/release/app-release.apk
+(Optional) Verify your APK signature:
+
+text
+apksigner verify --print-certs app-release.apk
+2. Build an Android App Bundle (AAB) for Google Play
+In Android Studio’s Generate Signed Bundle / APK dialog, choose Android App Bundle instead of APK.
+
+Use the same keystore settings.
+
+After building, locate the .aab at:
+
+text
+android/app/build/outputs/bundle/release/app-release.aab
+Upload the .aab to the Google Play Console for distribution.
+
+3. Prepare and Build the iOS App in Xcode
+On macOS, install Xcode 14+ from the App Store.
+
+Open a terminal and ensure you have the latest command-line tools:
+
+text
+xcode-select --install
+In your project root, sync and open the iOS workspace:
+
+text
+npx cap sync ios
+npx cap open ios
+In Xcode, select your target (App) and a Generic iOS Device or a connected device.
+
+In Signing & Capabilities, select your Apple Developer team. Xcode will manage provisioning automatically or prompt you to fix any issues.
+
+To create an iOS archive for distribution, choose Product → Archive.
+
+When the archive completes, Xcode’s Organizer will appear. Click Distribute App, then follow these steps:
+
+Select App Store Connect for TestFlight or Ad Hoc for internal distribution.
+
+Choose Upload (TestFlight) or Export (Ad Hoc/Enterprise).
+
+Xcode will validate, sign, and upload (or produce .ipa) your App Bundle.
+
+4. Distribute and Test
+Android:
+
+Install the signed app-release.apk directly on devices or upload the .aab to Google Play’s internal test track.
+
+iOS:
+
+In App Store Connect, invite testers via TestFlight.
+
+For Ad Hoc, distribute the exported .ipa and provisioning profile to registered devices.
+
+5. Next Steps
+Update your BUILD_INSTRUCTIONS.md and DISTRIBUTION.md with these exact commands and UI steps.
+
+Store your keystore and provisioning profiles securely.
+
+Bump version codes and names before each release:
+
+In android/app/build.gradle, increment versionCode and versionName.
+
+In Xcode, update CFBundleShortVersionString and CFBundleVersion under General.
+
+You now have signed Android and iOS binaries ready for global distribution—congratulations!
