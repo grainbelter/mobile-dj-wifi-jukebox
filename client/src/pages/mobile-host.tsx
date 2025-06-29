@@ -4,12 +4,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ConnectionStatus } from '@/components/ui/connection-status';
-import { EnhancedMusicPlayer } from '@/components/enhanced-music-player';
-import { EnhancedQueue } from '@/components/enhanced-queue';
-import { Wifi, Users, Music, Smartphone, Volume2 } from 'lucide-react';
+import { MobileMusicPlayer } from '@/components/mobile-music-player';
+import { MobileQueue } from '@/components/mobile-queue';
+import { MobileMusicBrowser } from '@/components/mobile-music-browser';
+import { mobileMusicLoader, MobileMusic } from '@/lib/mobile-music-loader';
+import { wsManager, WSMessage } from '@/lib/websocket';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import { useToast } from '@/hooks/use-toast';
+import { Wifi, Users, Music, Smartphone, Volume2, FolderMusic, Settings } from 'lucide-react';
 
 interface QueueItem {
-  id: number;
+  id: string;
   songTitle: string;
   songArtist: string;
   songAlbum?: string;
@@ -22,14 +28,21 @@ interface QueueItem {
 }
 
 export default function MobileHost() {
+  const [currentView, setCurrentView] = useState<'server' | 'library' | 'queue'>('server');
   const [isServerRunning, setIsServerRunning] = useState(false);
   const [roomCode, setRoomCode] = useState('');
-  const [serverUrl, setServerUrl] = useState('');
   const [networkInfo, setNetworkInfo] = useState({ ip: '', ssid: '' });
   const [connectedGuests, setConnectedGuests] = useState(0);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
-  const [musicLibraryCount, setMusicLibraryCount] = useState(0);
+  const [musicLibrary, setMusicLibrary] = useState<MobileMusic[]>([]);
+  const [isLoadingMusic, setIsLoadingMusic] = useState(false);
+  const [loadingProgress, setLoadingProgress] = useState(0);
+  const [loadingFile, setLoadingFile] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [addedSongs, setAddedSongs] = useState<Set<string>>(new Set());
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const startServer = async () => {
     try {

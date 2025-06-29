@@ -6,11 +6,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Host from "@/pages/host";
 import Guest from "@/pages/guest";
+import MobileHost from "@/pages/mobile-host";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Host} />
+      <Route path="/" component={MobileHost} />
       <Route path="/host" component={Host} />
       <Route path="/guest" component={Guest} />
       <Route component={NotFound} />
