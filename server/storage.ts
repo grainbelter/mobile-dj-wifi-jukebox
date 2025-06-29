@@ -1,4 +1,6 @@
 import { rooms, queueItems, type Room, type InsertRoom, type QueueItem, type InsertQueueItem } from "@shared/schema";
+import { promises as fs } from 'fs';
+import path from 'path';
 
 export interface IStorage {
   // Room operations
@@ -10,6 +12,10 @@ export interface IStorage {
   addToQueue(item: InsertQueueItem): Promise<QueueItem>;
   getQueueByRoomId(roomId: number): Promise<QueueItem[]>;
   clearQueue(roomId: number): Promise<void>;
+  
+  // Persistence
+  saveData(): Promise<void>;
+  loadData(): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -17,12 +23,16 @@ export class MemStorage implements IStorage {
   private queueItems: Map<number, QueueItem>;
   private currentRoomId: number;
   private currentQueueItemId: number;
+  private dataDir = './data';
+  private roomsFile = path.join(this.dataDir, 'rooms.json');
+  private queueFile = path.join(this.dataDir, 'queue.json');
 
   constructor() {
     this.rooms = new Map();
     this.queueItems = new Map();
     this.currentRoomId = 1;
     this.currentQueueItemId = 1;
+    this.loadData();
   }
 
   async createRoom(insertRoom: InsertRoom): Promise<Room> {
@@ -55,9 +65,12 @@ export class MemStorage implements IStorage {
     const item: QueueItem = {
       ...insertItem,
       id,
+      songAlbum: insertItem.songAlbum || null,
+      duration: insertItem.duration || null,
       createdAt: new Date(),
     };
     this.queueItems.set(id, item);
+    await this.saveData();
     return item;
   }
 
@@ -72,6 +85,60 @@ export class MemStorage implements IStorage {
       if (item.roomId === roomId) {
         this.queueItems.delete(itemId);
       }
+    }
+    await this.saveData();
+  }
+
+  async saveData(): Promise<void> {
+    try {
+      await fs.mkdir(this.dataDir, { recursive: true });
+      
+      const roomsData = {
+        rooms: Array.from(this.rooms.entries()),
+        currentRoomId: this.currentRoomId
+      };
+      
+      const queueData = {
+        queueItems: Array.from(this.queueItems.entries()),
+        currentQueueItemId: this.currentQueueItemId
+      };
+      
+      await Promise.all([
+        fs.writeFile(this.roomsFile, JSON.stringify(roomsData, null, 2)),
+        fs.writeFile(this.queueFile, JSON.stringify(queueData, null, 2))
+      ]);
+    } catch (error) {
+      console.error('Error saving data:', error);
+    }
+  }
+
+  async loadData(): Promise<void> {
+    try {
+      const [roomsData, queueData] = await Promise.all([
+        this.loadJsonFile(this.roomsFile),
+        this.loadJsonFile(this.queueFile)
+      ]);
+      
+      if (roomsData) {
+        this.rooms = new Map(roomsData.rooms || []);
+        this.currentRoomId = roomsData.currentRoomId || 1;
+      }
+      
+      if (queueData) {
+        this.queueItems = new Map(queueData.queueItems || []);
+        this.currentQueueItemId = queueData.currentQueueItemId || 1;
+      }
+    } catch (error) {
+      console.error('Error loading data:', error);
+    }
+  }
+
+  private async loadJsonFile(filePath: string): Promise<any> {
+    try {
+      const data = await fs.readFile(filePath, 'utf-8');
+      return JSON.parse(data);
+    } catch (error) {
+      return null;
     }
   }
 }

@@ -1,0 +1,61 @@
+Phase 2 – Music Library Integration & Basic Playback
+
+Below is a brief synopsis of Phase 1 for Perplexity, followed by the exact instructions for Phase 2 development.
+
+=== SYNOPSIS TO PERPLEXITY ===
+Please generate a short summary (3–5 bullet points) covering:
+
+PWA scaffold with manifest, service worker, mobile-friendly UI and installability
+
+Automatic 4-digit room code generation and guest join flow via code entry
+
+WebSocket-powered real-time shared queue with 10 hard-coded sample songs, preventing duplicates
+
+Host view showing live queue, user count, connection status, and basic UX toasts
+
+Tech stack: Node.js/Express backend, WebSockets, React+TypeScript frontend, in-memory storage
+
+Use this synopsis to confirm Phase 1’s success and frame Phase 2 goals.
+
+=== PHASE 2 PROMPT FOR REPLIT AGENT ===
+Build on the Phase 1 MVP by adding real music files and basic host playback:
+
+Music Library Loading
+
+Replace the hard-coded sample list with a dynamic library loaded from the host device’s local storage.
+
+On the host view, add a “Load Music” button that scans a predefined folder (e.g. /songs/) and populates the library.
+
+Display song metadata: title, artist, album art thumbnail.
+
+Guest Library Browsing & Search
+
+In the guest view, show the full library grouped by artist and album.
+
+Add a text search box filtering by title, artist, or album.
+
+Ensure large touch targets and responsive layout.
+
+Host Audio Playback
+
+Implement audio playback in the host PWA using standard HTML5 Audio API.
+
+When the host advances the queue, the selected track streams from local files to the host’s speakers.
+
+Show playback progress bar and current time/remaining time.
+
+Persistent Queue Storage
+
+Switch from in-memory queue to a simple JSON file or lightweight database (e.g. SQLite) on the backend so queue persists if the server restarts.
+
+Ensure queue state is reloaded on startup.
+
+UI & Testing
+
+Maintain mobile-friendly design, large buttons, clear labels.
+
+Deploy as PWA and test on Android and iOS browsers.
+
+Confirm real-time updates work end-to-end with the physical music files.
+
+Please implement these Phase 2 features, then return a one-paragraph summary of what you’ve added, referencing each item above, so that Perplexity can verify completion and advise on Phase 3.

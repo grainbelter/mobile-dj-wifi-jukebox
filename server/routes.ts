@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { wsMessageSchema, type WSMessage } from "@shared/schema";
+import { musicLibrary } from "./music";
+import path from "path";
 
 interface ConnectedClient {
   ws: WebSocket;
@@ -81,6 +83,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(queue);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch queue" });
+    }
+  });
+
+  // Music library routes
+  app.post("/api/music/scan", async (req, res) => {
+    try {
+      await musicLibrary.addSampleFiles(); // Add sample files if directory is empty
+      const library = await musicLibrary.scanMusicDirectory();
+      res.json({ message: "Music library scanned successfully", count: library.length, library });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to scan music library" });
+    }
+  });
+
+  app.get("/api/music/library", async (req, res) => {
+    try {
+      const { search, grouped } = req.query;
+      
+      if (search && typeof search === 'string') {
+        const results = musicLibrary.searchLibrary(search);
+        res.json(results);
+      } else if (grouped === 'true') {
+        const groupedLibrary = musicLibrary.getGroupedLibrary();
+        res.json(groupedLibrary);
+      } else {
+        const library = musicLibrary.getLibrary();
+        res.json(library);
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch music library" });
+    }
+  });
+
+  // Serve music files
+  app.get("/api/music/file/:filename", (req, res) => {
+    try {
+      const filename = req.params.filename;
+      const filePath = path.join("./songs", filename);
+      
+      // Simple security check
+      if (filename.includes("..") || filename.includes("/")) {
+        return res.status(400).json({ message: "Invalid filename" });
+      }
+      
+      res.sendFile(path.resolve(filePath));
+    } catch (error) {
+      res.status(500).json({ message: "Failed to serve music file" });
     }
   });
 
