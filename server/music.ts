@@ -77,7 +77,7 @@ export class MusicLibrary {
     let albumArt: string | undefined;
     if (common.picture && common.picture.length > 0) {
       const picture = common.picture[0];
-      const thumbnailPath = await this.createAlbumArtThumbnail(fileName, picture.data);
+      const thumbnailPath = await this.createAlbumArtThumbnail(fileName, Buffer.from(picture.data));
       albumArt = thumbnailPath;
     }
 
@@ -87,7 +87,7 @@ export class MusicLibrary {
       album: common.album,
       filePath,
       fileName,
-      duration: format.duration ? Math.round(format.duration) : undefined,
+      duration: format.duration ? Math.round(format.duration) : null,
       trackNumber: common.track?.no,
       genre: common.genre?.[0],
       year: common.year,

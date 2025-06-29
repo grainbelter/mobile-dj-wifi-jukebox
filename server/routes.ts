@@ -133,6 +133,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Serve album art thumbnails
+  app.get("/thumbnails/:filename", (req, res) => {
+    try {
+      const filename = req.params.filename;
+      const thumbnailPath = path.join("./thumbnails", filename);
+      
+      // Simple security check
+      if (filename.includes("..") || filename.includes("/")) {
+        return res.status(400).json({ message: "Invalid filename" });
+      }
+      
+      res.sendFile(path.resolve(thumbnailPath));
+    } catch (error) {
+      res.status(404).json({ message: "Thumbnail not found" });
+    }
+  });
+
   // WebSocket handling
   wss.on('connection', (ws) => {
     clients.set(ws, { ws });

@@ -17,8 +17,13 @@ export const queueItems = pgTable("queue_items", {
   songAlbum: text("song_album"),
   filePath: text("file_path").notNull(),
   duration: integer("duration"), // in seconds
+  trackNumber: integer("track_number"),
+  genre: text("genre"),
+  year: integer("year"),
+  albumArt: text("album_art"),
   requestedBy: text("requested_by").notNull(),
   position: integer("position").notNull(),
+  votes: integer("votes").default(0).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
