@@ -109,7 +109,7 @@ export class MusicLibrary {
       return `/thumbnails/${thumbnailFileName}`;
     } catch (error) {
       console.warn('Could not create album art thumbnail:', error);
-      return undefined;
+      return '';
     }
   }
 
