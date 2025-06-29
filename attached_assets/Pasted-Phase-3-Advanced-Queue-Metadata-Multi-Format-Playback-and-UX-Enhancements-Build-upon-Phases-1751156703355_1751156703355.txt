@@ -1,0 +1,40 @@
+Phase 3 – Advanced Queue & Metadata, Multi-Format Playback, and UX Enhancements
+
+Build upon Phases 1–2 to add the following features. Return a one-paragraph summary referencing each item below when complete.
+
+1. Music Metadata Enhancement  
+   • Integrate an ID3-tag library (e.g., music-metadata or jsmediatags) on the backend to read embedded metadata (title, artist, album, track number, duration, album art, genre).  
+   • Store and serve album art thumbnails alongside each track.  
+   • Replace filename-parsing logic with true metadata fields in the library and queue models.
+
+2. Queue Management Improvements  
+   • Allow guests to reorder or remove items in the queue. Implement drag-and-drop or up/down controls in the guest UI.  
+   • Sync current playing position across all clients: display elapsed time and highlight the current track.  
+   • Add a “Clear Queue” button for the host, with confirmation prompt.
+
+3. Multi-Format Audio Playback  
+   • Extend host playback support to common formats (MP3, FLAC, M4A, OGG, WAV).  
+   • Validate file types on load and gracefully skip or display errors for unsupported formats.  
+   • Ensure HTML5 Audio fallback strategy: use `<audio>` with multiple sources if needed.
+
+4. User Experience & Controls  
+   • Add volume control slider and mute/unmute button in host UI.  
+   • Implement shuffle and repeat modes (None, One, All) with clear UI toggles.  
+   • Provide guest-side “vote” buttons to up-vote queued tracks; display vote counts and optionally auto-reorder by votes.
+
+5. Performance & Scalability  
+   • Implement server-side caching of album art thumbnails and metadata responses.  
+   • Add pagination or virtual-scrolling for library lists when >200 tracks to reduce UI lag.  
+   • Optimize WebSocket broadcasts: only send deltas (added/removed/reordered items) instead of full queue.
+
+6. Cross-Platform Compatibility  
+   • Test and adjust CSS/JS to ensure full audio playback and UI responsiveness on iOS Safari, Android Chrome, and desktop browsers.  
+   • Fix any CORS or service-worker issues that prevent PWA install on iOS.  
+   • Verify PWA install prompt appears on both Android and iOS when accessing the app URL.
+
+7. Persistence & Deployment  
+   • Upgrade backend persistence from JSON file to SQLite (or IndexedDB for PWA offline): store metadata, queue state, user sessions, and settings.  
+   • Update startup logic to migrate any existing JSON queue into the new database schema.  
+   • Provide a Dockerfile or single-command script for easy deployment on any host (including Termux).
+
+Make sure all UI elements remain mobile-friendly with ≥48 px touch targets, clear labels, and responsive layout. After implementation, summarize in one paragraph exactly which items (1–7) were completed.

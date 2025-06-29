@@ -1,5 +1,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
+import { parseFile } from 'music-metadata';
+import sharp from 'sharp';
 
 export interface MusicFile {
   title: string;
@@ -8,12 +10,18 @@ export interface MusicFile {
   filePath: string;
   fileName: string;
   duration?: number;
+  trackNumber?: number;
+  genre?: string;
+  year?: number;
+  albumArt?: string; // Base64 encoded thumbnail or path to thumbnail
 }
 
 export class MusicLibrary {
   private static instance: MusicLibrary;
   private library: MusicFile[] = [];
   private musicDirectory = './songs';
+  private thumbnailDirectory = './thumbnails';
+  private supportedFormats = ['.mp3', '.flac', '.m4a', '.ogg', '.wav', '.aac'];
 
   static getInstance(): MusicLibrary {
     if (!MusicLibrary.instance) {
@@ -24,8 +32,9 @@ export class MusicLibrary {
 
   async scanMusicDirectory(): Promise<MusicFile[]> {
     try {
-      // Create songs directory if it doesn't exist
+      // Create directories if they don't exist
       await fs.mkdir(this.musicDirectory, { recursive: true });
+      await fs.mkdir(this.thumbnailDirectory, { recursive: true });
       
       const files = await fs.readdir(this.musicDirectory);
       const musicFiles: MusicFile[] = [];
@@ -35,8 +44,15 @@ export class MusicLibrary {
         const stats = await fs.stat(filePath);
         
         if (stats.isFile() && this.isMusicFile(file)) {
-          const musicFile = this.parseFileName(file, filePath);
-          musicFiles.push(musicFile);
+          try {
+            const musicFile = await this.extractMetadata(file, filePath);
+            musicFiles.push(musicFile);
+          } catch (error) {
+            console.warn(`Could not extract metadata from ${file}:`, error);
+            // Fallback to filename parsing for corrupted files
+            const fallbackFile = this.parseFileName(file, filePath);
+            musicFiles.push(fallbackFile);
+          }
         }
       }
 
@@ -49,9 +65,52 @@ export class MusicLibrary {
   }
 
   private isMusicFile(fileName: string): boolean {
-    const musicExtensions = ['.mp3', '.m4a', '.wav', '.ogg', '.flac'];
-    const ext = path.extname(fileName).toLowerCase();
-    return musicExtensions.includes(ext);
+    const extension = path.extname(fileName).toLowerCase();
+    return this.supportedFormats.includes(extension);
+  }
+
+  private async extractMetadata(fileName: string, filePath: string): Promise<MusicFile> {
+    const metadata = await parseFile(filePath);
+    const { common, format } = metadata;
+    
+    // Extract album art and create thumbnail
+    let albumArt: string | undefined;
+    if (common.picture && common.picture.length > 0) {
+      const picture = common.picture[0];
+      const thumbnailPath = await this.createAlbumArtThumbnail(fileName, picture.data);
+      albumArt = thumbnailPath;
+    }
+
+    return {
+      title: common.title || this.parseFileName(fileName, filePath).title,
+      artist: common.artist || this.parseFileName(fileName, filePath).artist,
+      album: common.album,
+      filePath,
+      fileName,
+      duration: format.duration ? Math.round(format.duration) : undefined,
+      trackNumber: common.track?.no,
+      genre: common.genre?.[0],
+      year: common.year,
+      albumArt
+    };
+  }
+
+  private async createAlbumArtThumbnail(fileName: string, imageData: Buffer): Promise<string> {
+    try {
+      const thumbnailFileName = `${path.parse(fileName).name}.jpg`;
+      const thumbnailPath = path.join(this.thumbnailDirectory, thumbnailFileName);
+      
+      // Create 200x200 thumbnail
+      await sharp(imageData)
+        .resize(200, 200, { fit: 'cover' })
+        .jpeg({ quality: 80 })
+        .toFile(thumbnailPath);
+      
+      return `/thumbnails/${thumbnailFileName}`;
+    } catch (error) {
+      console.warn('Could not create album art thumbnail:', error);
+      return undefined;
+    }
   }
 
   private parseFileName(fileName: string, filePath: string): MusicFile {
