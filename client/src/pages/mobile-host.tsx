@@ -102,37 +102,25 @@ export default function MobileHost() {
   };
 
   const startServer = async () => {
-    if (musicLibrary.length === 0) {
-      toast({
-        title: "Load music first",
-        description: "You need to load your music library before starting the server",
-        variant: "destructive",
-      });
-      return;
-    }
-
     try {
-      // Handle hotspot mode if selected
-      if (connectionMode === 'hotspot') {
-        const config = await wifiHotspotManager.enableHotspot();
-        setHotspotConfig({ ssid: config.ssid, password: config.password });
-        setIsHotspotActive(true);
-        setNetworkInfo({ ip: '192.168.43.1:8080', ssid: config.ssid });
-        
-        toast({
-          title: "Hotspot Setup",
-          description: "Enable WiFi hotspot in your system settings",
-        });
-      } else {
-        // Regular WiFi network mode
-        setNetworkInfo({ ip: '192.168.1.100:8080', ssid: 'WiFi Network' });
-      }
+      // For web testing, use the server's built-in music library
+      // In a real mobile app, we'd check the loaded music library
+      
+      // Set network info for current environment
+      const currentHost = window.location.hostname;
+      const currentPort = window.location.port;
+      setNetworkInfo({ 
+        ip: `${currentHost}:${currentPort}`, 
+        ssid: 'Current Network' 
+      });
 
+      // Create room on the server
       createRoomMutation.mutate();
     } catch (error) {
+      console.error('Error starting server:', error);
       toast({
         title: "Connection setup failed",
-        description: connectionMode === 'hotspot' ? "Could not set up hotspot" : "Network error",
+        description: "Could not start the server",
         variant: "destructive",
       });
     }
@@ -286,77 +274,17 @@ export default function MobileHost() {
                       <div className="text-center space-y-2">
                         <Smartphone className="h-12 w-12 text-gray-400 mx-auto" />
                         <p className="text-sm text-gray-600 dark:text-gray-300">
-                          Load music library, then start the server
+                          Ready to start music server
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          Server will use built-in music library
                         </p>
                       </div>
 
-                      {/* Connection Mode Selection */}
-                      <div className="space-y-2">
-                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Connection Method:</p>
-                        <div className="grid grid-cols-2 gap-2">
-                          <Button
-                            variant={connectionMode === 'wifi' ? 'default' : 'outline'}
-                            size="sm"
-                            onClick={() => setConnectionMode('wifi')}
-                            className="flex-col h-auto py-3"
-                          >
-                            <Wifi className="h-4 w-4 mb-1" />
-                            <span className="text-xs">WiFi Network</span>
-                            <span className="text-xs text-gray-500">(Recommended)</span>
-                          </Button>
-                          <Button
-                            variant={connectionMode === 'hotspot' ? 'default' : 'outline'}
-                            size="sm"
-                            onClick={() => setConnectionMode('hotspot')}
-                            className="flex-col h-auto py-3"
-                          >
-                            <Radio className="h-4 w-4 mb-1" />
-                            <span className="text-xs">WiFi Hotspot</span>
-                            <span className="text-xs text-gray-500">(No WiFi needed)</span>
-                          </Button>
-                        </div>
-                        
-                        {/* Connection Mode Info */}
-                        <div className="bg-blue-50 dark:bg-blue-950 rounded-lg p-2 text-xs text-blue-700 dark:text-blue-300">
-                          {connectionMode === 'wifi' ? (
-                            <div className="flex items-start gap-2">
-                              <Wifi className="h-3 w-3 mt-0.5 flex-shrink-0" />
-                              <div>
-                                <strong>WiFi Network:</strong> Host and guests connect to same WiFi network. Better range and stability.
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="flex items-start gap-2">
-                              <Radio className="h-3 w-3 mt-0.5 flex-shrink-0" />
-                              <div>
-                                <strong>WiFi Hotspot:</strong> Your phone creates its own network. Works anywhere, but limited range.
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      {!isLoadingMusic && musicLibrary.length === 0 && (
-                        <Button onClick={loadMusicLibrary} className="w-full" variant="outline">
-                          <FileMusic className="h-4 w-4 mr-2" />
-                          Load Music Library
-                        </Button>
-                      )}
-                      
-                      {isLoadingMusic && (
-                        <div className="text-center space-y-2">
-                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto"></div>
-                          <p className="text-sm text-gray-600">Loading music... {loadingProgress}%</p>
-                          <p className="text-xs text-gray-500 truncate">{loadingFile}</p>
-                        </div>
-                      )}
-                      
-                      {musicLibrary.length > 0 && (
-                        <Button onClick={startServer} className="w-full" disabled={createRoomMutation.isPending}>
-                          {connectionMode === 'wifi' ? <Wifi className="h-4 w-4 mr-2" /> : <Radio className="h-4 w-4 mr-2" />}
-                          {createRoomMutation.isPending ? 'Starting...' : `Start ${connectionMode === 'wifi' ? 'WiFi' : 'Hotspot'} Server`}
-                        </Button>
-                      )}
+                      <Button onClick={startServer} className="w-full" disabled={createRoomMutation.isPending}>
+                        <Wifi className="h-4 w-4 mr-2" />
+                        {createRoomMutation.isPending ? 'Starting...' : 'Start Server'}
+                      </Button>
                     </div>
                   ) : (
                     <div className="space-y-3">

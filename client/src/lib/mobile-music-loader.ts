@@ -210,32 +210,10 @@ export class MobileMusicLoader {
   }
 
   private getFallbackMusic(): MobileMusic[] {
-    return [
-      {
-        id: '1',
-        title: 'Sample Song 1',
-        artist: 'Demo Artist',
-        album: 'Demo Album',
-        fileName: 'sample1.mp3',
-        filePath: '/demo/sample1.mp3'
-      },
-      {
-        id: '2',
-        title: 'Sample Song 2', 
-        artist: 'Demo Artist',
-        album: 'Demo Album',
-        fileName: 'sample2.mp3',
-        filePath: '/demo/sample2.mp3'
-      },
-      {
-        id: '3',
-        title: 'Sample Song 3',
-        artist: 'Another Artist',
-        album: 'Another Album',
-        fileName: 'sample3.mp3',
-        filePath: '/demo/sample3.mp3'
-      }
-    ];
+    // Return empty array to indicate no music is available in web browser
+    // This forces users to use the main server's music library instead
+    console.log('Mobile music not available in web browser - using server music library');
+    return [];
   }
 
   getMusicLibrary(): MobileMusic[] {
