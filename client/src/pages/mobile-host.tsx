@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { ConnectionStatus } from '@/components/ui/connection-status';
+
 import { MobileMusicPlayer } from '@/components/mobile-music-player';
 import { MobileQueue } from '@/components/mobile-queue';
 import { MobileMusicBrowser } from '@/components/mobile-music-browser';
@@ -288,8 +288,7 @@ export default function MobileHost() {
             </p>
           </div>
 
-          {/* Connection Status */}
-          <ConnectionStatus />
+
 
           {/* Server View */}
           {currentView === 'server' && (
