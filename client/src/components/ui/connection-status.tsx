@@ -19,16 +19,16 @@ export function ConnectionStatus() {
   }, []);
 
   return (
-    <div className="fixed top-4 right-4 z-50">
-      <div className={`px-3 py-1 rounded-full text-xs font-medium flex items-center ${
+    <div className="fixed top-2 left-1/2 transform -translate-x-1/2 z-50">
+      <div className={`px-2 py-1 rounded text-xs font-medium flex items-center ${
         connected 
           ? "bg-green-500 text-white" 
           : "bg-red-500 text-white"
       }`}>
-        <div className={`w-1.5 h-1.5 rounded-full mr-2 ${
+        <div className={`w-1 h-1 rounded-full mr-1 ${
           connected ? "bg-white animate-pulse" : "bg-current"
         }`}></div>
-        <span>{connected ? "Connected" : "Disconnected"}</span>
+        <span>{connected ? "Connected" : "Offline"}</span>
       </div>
     </div>
   );
