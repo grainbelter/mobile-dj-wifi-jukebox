@@ -387,12 +387,7 @@ export default function MobileHost() {
           ))}
         </div>
         
-        {/* Success indicator - Remove once confirmed working */}
-        {musicLibrary.length > 0 && (
-          <div className="bg-green-100 dark:bg-green-900 p-2 text-xs text-center">
-            ✅ Music library loaded successfully ({musicLibrary.length} songs)
-          </div>
-        )}
+
       </div>
 
       <div className="p-4">

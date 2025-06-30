@@ -99,10 +99,7 @@ export function MobileMusicBrowser({
     );
   }
 
-  // Debug logging (can be removed when confirmed working)
-  useEffect(() => {
-    console.log('🎵 MobileMusicBrowser updated:', musicLibrary.length, 'songs');
-  }, [musicLibrary.length]);
+
 
   if (musicLibrary.length === 0) {
     return (
