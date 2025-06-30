@@ -45,6 +45,7 @@ export default function MobileHost() {
   const [loadingFile, setLoadingFile] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [addedSongs, setAddedSongs] = useState<Set<string>>(new Set());
+  const [musicFolderPath, setMusicFolderPath] = useState('./songs');
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -137,6 +138,71 @@ export default function MobileHost() {
       setIsLoadingMusic(false);
       setLoadingProgress(0);
       setLoadingFile('');
+    }
+  };
+
+  const handleBrowseFolder = async () => {
+    try {
+      // For web browsers, we'll use the server's file system API
+      const response = await fetch('/api/browse-folders');
+      const folders = await response.json();
+      
+      // For now, show a simple prompt - in a real mobile app this would open a folder picker
+      const selectedPath = prompt('Enter music folder path:', musicFolderPath);
+      if (selectedPath) {
+        setMusicFolderPath(selectedPath);
+      }
+    } catch (error) {
+      console.error('Error browsing folders:', error);
+      toast({
+        title: "Browse failed",
+        description: "Could not browse folders",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleScanFolder = async () => {
+    setIsLoadingMusic(true);
+    setLoadingProgress(0);
+    
+    try {
+      // Tell the server to scan a specific folder
+      const response = await fetch('/api/scan-folder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ folderPath: musicFolderPath })
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to scan folder');
+      }
+      
+      const library = await response.json();
+      setMusicLibrary(library);
+      
+      toast({
+        title: "Folder scanned successfully",
+        description: `Found ${library.length} songs in ${musicFolderPath}`,
+      });
+    } catch (error) {
+      console.error('Error scanning folder:', error);
+      toast({
+        title: "Scan failed",
+        description: "Could not scan the specified folder",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoadingMusic(false);
+      setLoadingProgress(0);
+    }
+  };
+
+  const handleRefreshLibrary = async () => {
+    if (musicFolderPath) {
+      await handleScanFolder();
+    } else {
+      await loadMusicLibrary();
     }
   };
 
@@ -427,14 +493,86 @@ export default function MobileHost() {
 
           {/* Library View */}
           {currentView === 'library' && (
-            <MobileMusicBrowser
-              musicLibrary={musicLibrary}
-              onAddToQueue={addToQueue}
-              addedSongs={addedSongs}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              isLoading={isLoadingMusic}
-            />
+            <>
+              {/* Folder Selection */}
+              <Card className="mb-4">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg">Music Library Settings</CardTitle>
+                  <CardDescription>
+                    Configure where the server looks for music files
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Music Folder Path
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={musicFolderPath}
+                        onChange={(e) => setMusicFolderPath(e.target.value)}
+                        placeholder="/path/to/music/folder"
+                        className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                      />
+                      <Button
+                        onClick={handleBrowseFolder}
+                        variant="outline"
+                        size="sm"
+                        disabled={isLoadingMusic}
+                      >
+                        <FileMusic className="h-4 w-4 mr-1" />
+                        Browse
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={handleScanFolder}
+                      disabled={isLoadingMusic || !musicFolderPath}
+                      className="flex-1"
+                    >
+                      {isLoadingMusic ? (
+                        <>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+                          Scanning... {Math.round(loadingProgress)}%
+                        </>
+                      ) : (
+                        <>
+                          <FileMusic className="h-4 w-4 mr-2" />
+                          Scan Folder
+                        </>
+                      )}
+                    </Button>
+                    
+                    <Button
+                      onClick={handleRefreshLibrary}
+                      variant="outline"
+                      disabled={isLoadingMusic}
+                    >
+                      <Radio className="h-4 w-4" />
+                    </Button>
+                  </div>
+
+                  {musicLibrary.length > 0 && (
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      Found {musicLibrary.length} songs in library
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Music Browser */}
+              <MobileMusicBrowser
+                musicLibrary={musicLibrary}
+                onAddToQueue={addToQueue}
+                addedSongs={addedSongs}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                isLoading={isLoadingMusic}
+              />
+            </>
           )}
 
           {/* Queue View */}

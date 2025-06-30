@@ -30,6 +30,11 @@ export class MusicLibrary {
     return MusicLibrary.instance;
   }
 
+  setMusicDirectory(directory: string): void {
+    this.musicDirectory = directory;
+    console.log(`📁 Music directory set to: ${directory}`);
+  }
+
   async scanMusicDirectory(): Promise<MusicFile[]> {
     try {
       // Create directories if they don't exist
