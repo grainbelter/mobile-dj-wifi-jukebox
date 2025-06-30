@@ -375,9 +375,9 @@ export default function MobileHost() {
                         For guests to join:
                       </p>
                       <ol className="text-sm text-blue-800 dark:text-blue-200 space-y-1 ml-4">
-                        <li>1. Connect to the same WiFi network</li>
-                        <li>2. Open a web browser</li>
-                        <li>3. Go to: <span className="font-mono bg-white dark:bg-gray-800 px-1 rounded">{networkInfo.ip}:8080</span></li>
+                        <li>1. Open a web browser on any device</li>
+                        <li>2. Go to: <span className="font-mono bg-white dark:bg-gray-800 px-1 rounded">{window.location.origin}</span></li>
+                        <li>3. Click "Join Room"</li>
                         <li>4. Enter room code: <span className="font-semibold">{roomCode}</span></li>
                       </ol>
                     </div>
