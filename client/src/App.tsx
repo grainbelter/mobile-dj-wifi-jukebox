@@ -13,7 +13,6 @@ function Router() {
     <Switch>
       <Route path="/" component={MobileHost} />
       <Route path="/mobile-host" component={MobileHost} />
-      <Route path="/v2" component={MobileHost} />
       <Route path="/host" component={Host} />
       <Route path="/guest" component={Guest} />
       <Route component={NotFound} />
