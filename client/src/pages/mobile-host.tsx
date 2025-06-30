@@ -54,8 +54,20 @@ export default function MobileHost() {
       try {
         const response = await fetch('/api/music/library');
         if (response.ok) {
-          const library = await response.json();
-          setMusicLibrary(library);
+          const serverLibrary = await response.json();
+          // Transform server format to mobile format
+          const mobileLibrary: MobileMusic[] = serverLibrary.map((song: any) => ({
+            id: song.fileName || `${song.title}-${song.artist}`,
+            title: song.title,
+            artist: song.artist,
+            album: song.album,
+            fileName: song.fileName,
+            filePath: song.filePath,
+            duration: song.duration,
+            albumArt: song.albumArt
+          }));
+          setMusicLibrary(mobileLibrary);
+          console.log(`📚 Loaded ${mobileLibrary.length} songs from library:`, mobileLibrary);
         }
       } catch (error) {
         console.log('No default library found, ready to scan');
@@ -194,12 +206,23 @@ export default function MobileHost() {
         throw new Error('Failed to scan folder');
       }
       
-      const library = await response.json();
-      setMusicLibrary(library);
+      const serverLibrary = await response.json();
+      // Transform server format to mobile format
+      const mobileLibrary: MobileMusic[] = serverLibrary.map((song: any) => ({
+        id: song.fileName || `${song.title}-${song.artist}`,
+        title: song.title,
+        artist: song.artist,
+        album: song.album,
+        fileName: song.fileName,
+        filePath: song.filePath,
+        duration: song.duration,
+        albumArt: song.albumArt
+      }));
+      setMusicLibrary(mobileLibrary);
       
       toast({
         title: "Folder scanned successfully",
-        description: `Found ${library.length} songs in ${musicFolderPath}`,
+        description: `Found ${mobileLibrary.length} songs in ${musicFolderPath}`,
       });
     } catch (error) {
       console.error('Error scanning folder:', error);
