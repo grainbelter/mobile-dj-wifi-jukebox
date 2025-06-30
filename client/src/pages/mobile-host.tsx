@@ -50,21 +50,43 @@ export default function MobileHost() {
 
   // API Queries and Mutations
   const createRoomMutation = useMutation({
-    mutationFn: () => apiRequest({ url: '/api/rooms', method: 'POST' }),
+    mutationFn: async () => {
+      console.log('Attempting to create room...');
+      try {
+        const response = await apiRequest({ url: '/api/rooms', method: 'POST' });
+        console.log('Room creation response:', response);
+        return response;
+      } catch (error) {
+        console.error('API request failed:', error);
+        throw error;
+      }
+    },
     onSuccess: (data: any) => {
+      console.log('Room created successfully:', data);
       setRoomCode(data.code);
       setIsServerRunning(true);
-      setNetworkInfo({ ip: '192.168.1.100', ssid: 'WiFi Network' });
-      wsManager.connect();
+      setNetworkInfo({ 
+        ip: window.location.host, 
+        ssid: 'Current Network' 
+      });
+      
+      // Try to connect websocket but don't fail if it doesn't work
+      try {
+        wsManager.connect();
+      } catch (wsError) {
+        console.warn('WebSocket connection failed:', wsError);
+      }
+      
       toast({
         title: "Server Started",
         description: `Room ${data.code} is now active`,
       });
     },
     onError: (error) => {
+      console.error('Room creation error:', error);
       toast({
         title: "Failed to start server",
-        description: "Please try again",
+        description: error?.message || "Please try again",
         variant: "destructive",
       });
     }
