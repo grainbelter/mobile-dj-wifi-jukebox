@@ -39,24 +39,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // API Routes
   app.post("/api/rooms", async (req, res) => {
+    console.log('🏠 POST /api/rooms - Room creation request received');
     try {
       let roomCode: string;
       let existingRoom;
       
+      console.log('🎲 Generating room code...');
       // Generate unique room code
       do {
         roomCode = generateRoomCode();
+        console.log(`🎲 Generated code: ${roomCode}`);
         existingRoom = await storage.getRoomByCode(roomCode);
       } while (existingRoom);
 
+      console.log('💾 Creating room in storage...');
       const room = await storage.createRoom({
         code: roomCode,
         hostId: req.sessionID || "anonymous",
       });
 
+      console.log('✅ Room created successfully:', room);
       res.json(room);
     } catch (error) {
-      res.status(500).json({ message: "Failed to create room" });
+      console.error('❌ Error creating room:', error);
+      console.error('❌ Error stack:', error.stack);
+      res.status(500).json({ message: error.message || "Failed to create room" });
     }
   });
 
@@ -275,7 +282,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       name: 'Mobile DJ - WiFi Jukebox',
       version: '1.0.0',
       service: 'jukebox',
-      rooms: rooms.size
+      connectedClients: clients.size
     });
   });
 

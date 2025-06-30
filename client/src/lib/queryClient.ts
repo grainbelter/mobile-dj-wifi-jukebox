@@ -39,7 +39,7 @@ export async function apiRequest(
   } catch (error) {
     console.error('❌ API Error:', error);
     console.error('🔍 Error details:', {
-      message: error.message,
+      message: error instanceof Error ? error.message : String(error),
       url: options.url,
       method: options.method,
       userAgent: navigator.userAgent
