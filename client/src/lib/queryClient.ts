@@ -14,15 +14,38 @@ export async function apiRequest(
     data?: unknown | undefined;
   }
 ): Promise<any> {
-  const res = await fetch(options.url, {
-    method: options.method,
-    headers: options.data ? { "Content-Type": "application/json" } : {},
-    body: options.data ? JSON.stringify(options.data) : undefined,
-    credentials: "include",
-  });
+  console.log(`🔄 API Request: ${options.method} ${options.url}`);
+  console.log('📍 Current location:', window.location.href);
+  
+  try {
+    const res = await fetch(options.url, {
+      method: options.method,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        ...(options.data ? {} : {})
+      },
+      body: options.data ? JSON.stringify(options.data) : undefined,
+      credentials: "include",
+    });
 
-  await throwIfResNotOk(res);
-  return await res.json();
+    console.log(`📡 Response status: ${res.status} ${res.statusText}`);
+    console.log('📡 Response headers:', Object.fromEntries(res.headers.entries()));
+
+    await throwIfResNotOk(res);
+    const result = await res.json();
+    console.log('✅ API Success:', result);
+    return result;
+  } catch (error) {
+    console.error('❌ API Error:', error);
+    console.error('🔍 Error details:', {
+      message: error.message,
+      url: options.url,
+      method: options.method,
+      userAgent: navigator.userAgent
+    });
+    throw error;
+  }
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";

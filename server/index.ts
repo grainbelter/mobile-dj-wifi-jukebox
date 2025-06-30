@@ -5,6 +5,25 @@ import { storage } from "./storage";
 import { musicLibrary } from "./music";
 
 const app = express();
+
+// Trust proxy for Replit's reverse proxy setup
+app.set('trust proxy', 1);
+
+// CORS Configuration - Allow all origins for testing
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, Origin, X-Requested-With');
+  
+  // Handle preflight OPTIONS requests
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(200);
+    return;
+  }
+  
+  next();
+});
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -44,6 +63,15 @@ app.use((req, res, next) => {
   await musicLibrary.addSampleFiles();
   await musicLibrary.scanMusicDirectory();
   
+  // Add health check endpoint
+  app.get('/api/health', (_req, res) => {
+    res.json({ 
+      status: 'ok', 
+      timestamp: new Date().toISOString(),
+      env: process.env.NODE_ENV || 'development'
+    });
+  });
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
