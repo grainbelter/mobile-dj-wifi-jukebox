@@ -47,6 +47,22 @@ export default function MobileHost() {
   const [addedSongs, setAddedSongs] = useState<Set<string>>(new Set());
   const [musicFolderPath, setMusicFolderPath] = useState('./songs');
   const { toast } = useToast();
+
+  // Auto-load default music library on mount
+  useEffect(() => {
+    const loadDefaultLibrary = async () => {
+      try {
+        const response = await fetch('/api/music/library');
+        if (response.ok) {
+          const library = await response.json();
+          setMusicLibrary(library);
+        }
+      } catch (error) {
+        console.log('No default library found, ready to scan');
+      }
+    };
+    loadDefaultLibrary();
+  }, []);
   const queryClient = useQueryClient();
 
   // API Queries and Mutations
@@ -353,8 +369,6 @@ export default function MobileHost() {
               WiFi Jukebox Server
             </p>
           </div>
-
-
 
           {/* Server View */}
           {currentView === 'server' && (

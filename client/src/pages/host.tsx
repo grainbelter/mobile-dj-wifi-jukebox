@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { wsManager } from "@/lib/websocket";
 import { Room, QueueItem, WSMessage } from "@shared/schema";
-import { ConnectionStatus } from "@/components/ui/connection-status";
+
 import { useToast } from "@/hooks/use-toast";
 import { MusicPlayer } from "@/components/music-player";
 import { apiRequest, queryClient } from "@/lib/queryClient";
