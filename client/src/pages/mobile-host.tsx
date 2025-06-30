@@ -615,16 +615,22 @@ export default function MobileHost() {
                 <p className="text-xs text-gray-500 mb-2">Debug: Library has {musicLibrary.length} songs</p>
                 <p className="text-xs text-blue-500 mb-2">Current tab: {currentView}</p>
                 <p className="text-xs text-green-500 mb-2">Component mounted: {Date.now()}</p>
-                {currentView === 'library' && (
-                  <MobileMusicBrowser
-                    key={`library-${musicLibrary.length}`} // Force re-render when library changes
-                    musicLibrary={musicLibrary}
-                    onAddToQueue={addToQueue}
-                    addedSongs={addedSongs}
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
-                    isLoading={isLoadingMusic}
-                  />
+                
+                {currentView === 'library' ? (
+                  <div>
+                    <p className="text-xs text-yellow-500 mb-2">📱 Rendering MobileMusicBrowser with {musicLibrary.length} songs</p>
+                    <MobileMusicBrowser
+                      key={`library-${musicLibrary.length}`} // Force re-render when library changes
+                      musicLibrary={musicLibrary}
+                      onAddToQueue={addToQueue}
+                      addedSongs={addedSongs}
+                      searchQuery={searchQuery}
+                      onSearchChange={setSearchQuery}
+                      isLoading={isLoadingMusic}
+                    />
+                  </div>
+                ) : (
+                  <p className="text-xs text-red-500 mb-2">❌ MobileMusicBrowser not rendered - currentView is '{currentView}', need 'library'</p>
                 )}
               </div>
             </>
