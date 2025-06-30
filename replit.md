@@ -90,6 +90,7 @@ This is a collaborative music queueing application that allows users to create o
 - June 29, 2025: Optional WiFi hotspot mode - Added dual connection methods with WiFi network (recommended) and WiFi hotspot (no existing WiFi needed) options, comprehensive user documentation updated for both modes
 - June 30, 2025: Production deployment fixes - Resolved critical "rooms is not defined" API error, implemented comprehensive CORS configuration, added health check endpoints, enhanced mobile debugging capabilities, successful room creation and WebSocket connectivity confirmed
 - June 30, 2025: React state management and deployment caching resolved - Applied React state reference equality fixes using spread operator, resolved deployment-level caching through production build, created comprehensive troubleshooting documentation, music library now displays 5 songs with working queue functionality confirmed
+- June 30, 2025: Complete jukebox transformation - Implemented audio streaming system, automatic album art generation, enhanced queue display with voting, host control panel with lyrics/karaoke toggles, visual folder browser, and guest-friendly landing page at root domain for easy access
 
 ## Distribution Strategy
 The project has pivoted from cloud deployment to distributable mobile app creation. The goal is to enable anyone to download and install the app on their spare phone to host music queues with their own music collection.

@@ -7,11 +7,12 @@ import NotFound from "@/pages/not-found";
 import Host from "@/pages/host";
 import Guest from "@/pages/guest";
 import MobileHost from "@/pages/mobile-host";
+import GuestLanding from "@/pages/guest-landing";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={MobileHost} />
+      <Route path="/" component={GuestLanding} />
       <Route path="/mobile-host" component={MobileHost} />
       <Route path="/host" component={Host} />
       <Route path="/guest" component={Guest} />
