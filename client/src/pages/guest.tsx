@@ -8,7 +8,7 @@ import { Link } from "wouter";
 import { wsManager } from "@/lib/websocket";
 import { fallbackSongs, Song } from "@/lib/songs";
 import { WSMessage } from "@shared/schema";
-import { ConnectionStatus } from "@/components/ui/connection-status";
+
 import { useToast } from "@/hooks/use-toast";
 import { Search } from "lucide-react";
 
@@ -296,7 +296,6 @@ export default function Guest() {
         </Card>
       )}
 
-      <ConnectionStatus />
     </div>
   );
 }
