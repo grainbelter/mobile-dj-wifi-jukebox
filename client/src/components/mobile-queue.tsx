@@ -40,6 +40,10 @@ interface MobileQueueProps {
   onClear?: () => void;
   onTrackSelect?: (index: number) => void;
   connectedGuests?: number;
+  queueLocked?: boolean;
+  onLockToggle?: () => void;
+  showLyrics?: boolean;
+  showKaraoke?: boolean;
 }
 
 export function MobileQueue({
@@ -52,9 +56,15 @@ export function MobileQueue({
   onVote,
   onClear,
   onTrackSelect,
-  connectedGuests = 0
+  connectedGuests = 0,
+  queueLocked = false,
+  onLockToggle,
+  showLyrics = false,
+  showKaraoke = false
 }: MobileQueueProps) {
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
+  const [showFullQueue, setShowFullQueue] = useState(false);
+  const PREVIEW_COUNT = 5;
 
   const currentTrackIndex = queue.findIndex(item => item.id === currentTrackId);
   const upcomingQueue = queue.slice(currentTrackIndex + 1);

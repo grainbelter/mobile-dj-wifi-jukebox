@@ -58,8 +58,11 @@ export function MobileMusicPlayer({
 
   useEffect(() => {
     if (audioRef.current && currentTrack) {
-      audioRef.current.src = currentTrack.filePath;
+      // Convert file path to server URL for streaming
+      const serverUrl = `/api/stream/${encodeURIComponent(currentTrack.filePath)}`;
+      audioRef.current.src = serverUrl;
       audioRef.current.load();
+      console.log('🎵 Loading audio:', serverUrl);
     }
   }, [currentTrack]);
 

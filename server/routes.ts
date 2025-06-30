@@ -155,6 +155,90 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Audio streaming endpoint
+  app.get("/api/stream/:filePath(*)", async (req, res) => {
+    try {
+      const fs = await import('fs');
+      const filePath = decodeURIComponent(req.params.filePath);
+      const fullPath = path.resolve(filePath);
+      
+      console.log(`🎵 Streaming audio: ${fullPath}`);
+      
+      // Check if file exists
+      if (!await fs.promises.access(fullPath).then(() => true).catch(() => false)) {
+        return res.status(404).json({ message: "Audio file not found" });
+      }
+      
+      const stat = await fs.promises.stat(fullPath);
+      const fileSize = stat.size;
+      const range = req.headers.range;
+      
+      if (range) {
+        // Support range requests for audio seeking
+        const parts = range.replace(/bytes=/, "").split("-");
+        const start = parseInt(parts[0], 10);
+        const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+        const chunksize = (end - start) + 1;
+        
+        const stream = fs.createReadStream(fullPath, { start, end });
+        
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': chunksize,
+          'Content-Type': 'audio/mpeg',
+        });
+        
+        stream.pipe(res);
+      } else {
+        // Full file
+        res.writeHead(200, {
+          'Content-Length': fileSize,
+          'Content-Type': 'audio/mpeg',
+          'Accept-Ranges': 'bytes',
+        });
+        
+        fs.createReadStream(fullPath).pipe(res);
+      }
+    } catch (error) {
+      console.error('Error streaming audio:', error);
+      res.status(500).json({ message: "Failed to stream audio" });
+    }
+  });
+
+  // Album art endpoint
+  app.get("/api/album-art/:artist/:song", async (req, res) => {
+    try {
+      const artist = decodeURIComponent(req.params.artist);
+      const song = decodeURIComponent(req.params.song);
+      
+      // Check if we have album art in our music library
+      const musicFile = musicLibrary.getLibrary().find(file => 
+        file.artist.toLowerCase() === artist.toLowerCase() && 
+        file.title.toLowerCase() === song.toLowerCase()
+      );
+      
+      if (musicFile?.albumArt) {
+        // Serve existing album art
+        const fs = await import('fs');
+        const artPath = path.resolve(musicFile.albumArt);
+        
+        if (await fs.promises.access(artPath).then(() => true).catch(() => false)) {
+          const artData = await fs.promises.readFile(artPath);
+          res.set('Content-Type', 'image/jpeg');
+          res.send(artData);
+          return;
+        }
+      }
+      
+      // Generate a colorful placeholder
+      res.status(404).json({ message: "Album art not found" });
+    } catch (error) {
+      console.error('Error serving album art:', error);
+      res.status(500).json({ message: "Failed to serve album art" });
+    }
+  });
+
   // Scan specific folder endpoint
   app.post("/api/scan-folder", async (req, res) => {
     try {
