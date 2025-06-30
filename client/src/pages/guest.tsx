@@ -21,6 +21,8 @@ interface QueueItem {
 }
 
 export default function Guest() {
+  console.log("Guest component mounted");
+  
   const [roomCode, setRoomCode] = useState("");
   const [userName, setUserName] = useState("");
   const [currentRoom, setCurrentRoom] = useState<string | null>(null);
@@ -136,6 +138,7 @@ export default function Guest() {
   if (!currentRoom) {
     return (
       <div className="p-4 max-w-md mx-auto">
+        <h1 style={{ color: 'red', fontSize: '24px', margin: '20px 0' }}>Guest Page Test Render</h1>
         {/* Header */}
         <div className="text-center mb-8 pt-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Music Queue</h1>

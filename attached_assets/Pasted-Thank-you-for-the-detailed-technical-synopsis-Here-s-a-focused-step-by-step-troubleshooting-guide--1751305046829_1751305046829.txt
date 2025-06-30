@@ -1,0 +1,123 @@
+Thank you for the detailed technical synopsis. Here’s a focused, step-by-step troubleshooting guide for your blank /guest page issue in the WiFi Jukebox project, based on best practices for React/TypeScript/Express apps and your current architecture.
+1. Confirm Guest Component Is Actually Rendering
+
+Add a console log and a visible test element at the top of client/src/pages/guest.tsx:
+
+tsx
+console.log("Guest component mounted");
+return (
+  <div>
+    <h1>Guest Page Test Render</h1>
+    {/* ...rest of your component */}
+  </div>
+);
+
+    If you see nothing in the browser and nothing in the JS console:
+    The component is not being rendered at all (routing or build issue).
+
+    If you see the log but not the <h1>:
+    There may be a CSS or layout issue hiding the content.
+
+    If you see both:
+    The problem is further down in your component tree.
+
+2. Check for Early Returns or Suspense/Fallbacks
+
+    Look for any code that returns null, undefined, or an empty fragment early in the Guest component.
+
+    If using React Suspense or conditional rendering:
+    Ensure your fallback UI is visible and not just a blank return.
+
+3. Check Route Matching and Build Output
+
+    Ensure the /guest route is not being shadowed or redirected by another route.
+
+    In App.tsx, confirm that:
+
+    tsx
+    <Route path="/guest" component={Guest} />
+
+    is not inside a <Switch> or <Routes> block that might be mismatching.
+
+    Try visiting /guest/ (with a trailing slash) in case of strict path matching.
+
+4. Inspect the Build Output
+
+    Open the browser’s Network tab and reload /guest.
+
+        Is the JS bundle for the guest page being loaded?
+
+        Are there any 404s or failed requests?
+
+    View page source: Is there any rendered HTML at all, or is it truly empty?
+
+5. Check for CSS or Layout Issues
+
+    In the browser, right-click and inspect the page.
+
+    Look for elements with display: none, zero height, or absolute positioning off-screen.
+
+    Temporarily remove all CSS from the Guest component to see if content appears.
+
+6. Check for Infinite Loops or Blocking Promises
+
+    If you use useEffect or data fetching, make sure there’s no infinite loop or an unresolved promise blocking rendering.
+
+    Comment out all hooks and add them back one at a time.
+
+7. Check for Errors Silently Caught
+
+    Wrap the Guest component’s render in a try/catch and log any errors:
+
+    tsx
+    try {
+      // ...component code
+    } catch (e) {
+      console.error("Guest render error:", e);
+      return <div>Error rendering guest page</div>;
+    }
+
+8. Verify the Export
+
+    In client/src/pages/guest.tsx, ensure you are using a default export:
+
+tsx
+export default Guest;
+
+In App.tsx, ensure you are importing the Guest component correctly:
+
+    tsx
+    import Guest from "./pages/guest";
+
+9. Check for TypeScript Compilation Issues
+
+    Sometimes a TypeScript error can cause a component to be dropped from the build without a visible error.
+
+    Run tsc --noEmit in your client directory to check for type errors.
+
+10. Test With a Minimal Guest Component
+
+    Replace the entire Guest component with:
+
+    tsx
+    export default function Guest() {
+      return <div>Minimal Guest Page</div>;
+    }
+
+    If this renders, gradually add back your logic to isolate the problem.
+
+Summary Table
+Step	What to Check
+1. Console/log test	Is Guest component mounting at all?
+2. Early returns	Is there a return null or Suspense fallback?
+3. Route config	Is /guest route matched and not shadowed?
+4. Build/network	Is the JS bundle loaded, any 404s?
+5. CSS/layout	Is content hidden by CSS or layout?
+6. Infinite loops	Is rendering blocked by hooks or promises?
+7. Silent errors	Are errors being swallowed in render?
+8. Export/import	Is Guest properly exported/imported?
+9. TypeScript	Any compilation errors?
+10. Minimal test	Does a minimal Guest component render?
+
+By following this checklist, you will pinpoint whether the issue is with routing, rendering, CSS, or a subtle runtime error.
+Let me know the results of these steps, especially what you see with the minimal Guest component and the console logs, and I’ll guide you to the next fix!
