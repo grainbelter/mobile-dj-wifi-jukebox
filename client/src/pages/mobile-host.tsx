@@ -386,6 +386,13 @@ export default function MobileHost() {
             </Button>
           ))}
         </div>
+        
+        {/* Debug Info - Visible on all tabs */}
+        <div className="bg-yellow-100 dark:bg-yellow-900 p-2 text-xs space-y-1">
+          <p>🎵 Library: {musicLibrary.length} songs loaded</p>
+          <p>📱 Current tab: {currentView}</p>
+          <p>⏰ Page loaded: {new Date().toLocaleTimeString()}</p>
+        </div>
       </div>
 
       <div className="p-4">
