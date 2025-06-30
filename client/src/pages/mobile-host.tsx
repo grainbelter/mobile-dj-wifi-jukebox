@@ -53,9 +53,26 @@ export default function MobileHost() {
     mutationFn: async () => {
       console.log('Attempting to create room...');
       try {
-        const response = await apiRequest({ url: '/api/rooms', method: 'POST' });
-        console.log('Room creation response:', response);
-        return response;
+        // Make a direct fetch request without credentials
+        const response = await fetch('/api/rooms', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({})
+        });
+        
+        console.log('Response status:', response.status);
+        
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('API error response:', errorText);
+          throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+        
+        const data = await response.json();
+        console.log('Room creation response:', data);
+        return data;
       } catch (error) {
         console.error('API request failed:', error);
         throw error;

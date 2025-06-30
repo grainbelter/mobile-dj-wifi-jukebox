@@ -12,6 +12,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={MobileHost} />
+      <Route path="/mobile-host" component={MobileHost} />
       <Route path="/host" component={Host} />
       <Route path="/guest" component={Guest} />
       <Route component={NotFound} />
