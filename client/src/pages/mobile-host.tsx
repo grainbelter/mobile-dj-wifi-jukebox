@@ -6,6 +6,7 @@ import { Separator } from '@/components/ui/separator';
 
 import { MobileMusicPlayer } from '@/components/mobile-music-player';
 import { MobileQueue } from '@/components/mobile-queue';
+import { EnhancedQueueDisplay } from '@/components/enhanced-queue-display';
 import { MobileMusicBrowser } from '@/components/mobile-music-browser';
 import { FolderBrowser } from '@/components/folder-browser';
 import { mobileMusicLoader, MobileMusic } from '@/lib/mobile-music-loader';
@@ -48,6 +49,9 @@ export default function MobileHost() {
   const [addedSongs, setAddedSongs] = useState<Set<string>>(new Set());
   const [musicFolderPath, setMusicFolderPath] = useState('./songs');
   const [showFolderBrowser, setShowFolderBrowser] = useState(false);
+  const [queueLocked, setQueueLocked] = useState(false);
+  const [showLyrics, setShowLyrics] = useState(false);
+  const [showKaraoke, setShowKaraoke] = useState(false);
   const { toast } = useToast();
 
   // Auto-load default music library on mount
@@ -346,6 +350,21 @@ export default function MobileHost() {
       newSet.delete(itemId);
       return newSet;
     });
+  };
+
+  const handleVote = (itemId: string, vote: 'up' | 'down') => {
+    setQueue(prevQueue => 
+      prevQueue.map(item => {
+        if (item.id === itemId) {
+          const currentVotes = item.votes || 0;
+          return {
+            ...item,
+            votes: vote === 'up' ? currentVotes + 1 : currentVotes - 1
+          };
+        }
+        return item;
+      })
+    );
   };
 
   const handleClearQueue = () => {
@@ -650,16 +669,23 @@ export default function MobileHost() {
                 />
               )}
 
-              {/* Queue Management */}
-              <MobileQueue
+              {/* Enhanced Queue Management */}
+              <EnhancedQueueDisplay
                 queue={queue}
                 currentTrackId={queue[currentTrackIndex]?.id}
                 isHost={true}
                 connectedGuests={connectedGuests}
+                queueLocked={queueLocked}
+                showLyrics={showLyrics}
+                showKaraoke={showKaraoke}
                 onTrackSelect={handleTrackChange}
                 onReorder={handleReorder}
                 onRemove={handleRemove}
+                onVote={handleVote}
                 onClear={handleClearQueue}
+                onLockToggle={() => setQueueLocked(!queueLocked)}
+                onLyricsToggle={() => setShowLyrics(!showLyrics)}
+                onKaraokeToggle={() => setShowKaraoke(!showKaraoke)}
               />
             </>
           )}

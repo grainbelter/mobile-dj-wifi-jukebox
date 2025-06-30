@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { albumArtManager } from '@/lib/album-art';
 import { 
   Music, 
   Trash2, 
@@ -13,7 +14,14 @@ import {
   Play,
   Clock,
   Users,
-  X
+  X,
+  Lock,
+  Unlock,
+  Eye,
+  EyeOff,
+  ChevronDown,
+  ChevronUp,
+  Mic
 } from 'lucide-react';
 
 interface QueueItem {
