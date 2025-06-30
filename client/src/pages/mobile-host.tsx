@@ -546,10 +546,20 @@ export default function MobileHost() {
                       </p>
                       <ol className="text-sm text-blue-800 dark:text-blue-200 space-y-1 ml-4">
                         <li>1. Open a web browser on any device</li>
-                        <li>2. Go to: <span className="font-mono bg-white dark:bg-gray-800 px-1 rounded">{window.location.origin}</span></li>
-                        <li>3. Click "Join Room"</li>
-                        <li>4. Enter room code: <span className="font-semibold">{roomCode}</span></li>
+                        <li>2. Go to: <span className="font-mono bg-white dark:bg-gray-800 px-1 rounded">{window.location.origin}/guest</span></li>
+                        <li>3. Enter room code: <span className="font-semibold">{roomCode}</span></li>
+                        <li>4. Start adding songs to the queue!</li>
                       </ol>
+                      <div className="mt-3 pt-3 border-t border-blue-200 dark:border-blue-700">
+                        <Button 
+                          onClick={() => window.open(`${window.location.origin}/guest?room=${roomCode}`, '_blank')}
+                          variant="outline" 
+                          size="sm"
+                          className="w-full"
+                        >
+                          Open Guest Interface
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
