@@ -1,0 +1,52 @@
+🔄 Loading music library...
+index-asCCVkea.js:209 🔄 musicLibrary state updated: 0 []
+index-asCCVkea.js:209 📥 Server response: (5) [{…}, {…}, {…}, {…}, {…}]
+index-asCCVkea.js:209 🎵 Transformed to mobile format: (5) [{…}, {…}, {…}, {…}, {…}]
+index-asCCVkea.js:209 📚 Set music library state with 5 songs
+index-asCCVkea.js:209 🔄 musicLibrary state updated: 5 (5) [{…}, {…}, {…}, {…}, {…}]
+index-asCCVkea.js:209 Mobile music not available in web browser - using server music library
+index-asCCVkea.js:209 🔄 musicLibrary state updated: 0 []
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 0 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(0), length: 0, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 Attempting to create room...
+index-asCCVkea.js:209 Response status: 200
+index-asCCVkea.js:209 Room creation response: {code: '6338', hostId: 'anonymous', id: 1, createdAt: '2025-06-30T13:55:20.197Z'}
+index-asCCVkea.js:209 Room created successfully: {code: '6338', hostId: 'anonymous', id: 1, createdAt: '2025-06-30T13:55:20.197Z'}
+index-asCCVkea.js:198 WebSocket connected
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 0 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(0), length: 0, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🔄 musicLibrary state updated: 5 (5) [{…}, {…}, {…}, {…}, {…}]
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}
+3index-asCCVkea.js:203 Playback error: NotSupportedError: The element has no supported sources.
+E @ index-asCCVkea.js:203
+await in E
+Zv @ index-asCCVkea.js:37
+t0 @ index-asCCVkea.js:37
+n0 @ index-asCCVkea.js:37
+Vd @ index-asCCVkea.js:37
+Lp @ index-asCCVkea.js:37
+(anonymous) @ index-asCCVkea.js:37
+Eu @ index-asCCVkea.js:40
+rp @ index-asCCVkea.js:37
+ql @ index-asCCVkea.js:37
+Jc @ index-asCCVkea.js:37
+v0 @ index-asCCVkea.js:37
+index-asCCVkea.js:209 🎵 MobileMusicBrowser received: 5 songs
+index-asCCVkea.js:209 📊 MobileMusicBrowser props: {musicLibrary: Array(5), length: 5, isLoading: false, searchQuery: ''}

@@ -99,13 +99,10 @@ export function MobileMusicBrowser({
     );
   }
 
-  console.log('🎵 MobileMusicBrowser received:', musicLibrary.length, 'songs');
-  console.log('📊 MobileMusicBrowser props:', { 
-    musicLibrary, 
-    length: musicLibrary?.length,
-    isLoading,
-    searchQuery 
-  });
+  // Reduced logging to prevent spam
+  React.useEffect(() => {
+    console.log('🎵 MobileMusicBrowser updated:', musicLibrary.length, 'songs');
+  }, [musicLibrary.length]);
 
   if (musicLibrary.length === 0) {
     return (
