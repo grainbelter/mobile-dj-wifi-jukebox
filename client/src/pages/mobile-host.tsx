@@ -608,14 +608,19 @@ export default function MobileHost() {
               {/* Music Browser */}
               <div>
                 <p className="text-xs text-gray-500 mb-2">Debug: Library has {musicLibrary.length} songs</p>
-                <MobileMusicBrowser
-                  musicLibrary={musicLibrary}
-                  onAddToQueue={addToQueue}
-                  addedSongs={addedSongs}
-                  searchQuery={searchQuery}
-                  onSearchChange={setSearchQuery}
-                  isLoading={isLoadingMusic}
-                />
+                <p className="text-xs text-blue-500 mb-2">Current tab: {activeTab}</p>
+                <p className="text-xs text-green-500 mb-2">Component mounted: {Date.now()}</p>
+                {activeTab === 'library' && (
+                  <MobileMusicBrowser
+                    key={`library-${musicLibrary.length}`} // Force re-render when library changes
+                    musicLibrary={musicLibrary}
+                    onAddToQueue={addToQueue}
+                    addedSongs={addedSongs}
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    isLoading={isLoadingMusic}
+                  />
+                )}
               </div>
             </>
           )}
