@@ -69,7 +69,8 @@ app.use((req, res, next) => {
   
   server.listen(Number(port), host, () => {
     log(`serving on http://${host}:${port}`);
-    if (host === 'localhost') {
+    // Always show the phone connection URL in development
+    if (process.env.NODE_ENV === 'development') {
       console.log(`\nTo test from your phone, use: http://192.168.254.122:${port}`);
     }
   });
