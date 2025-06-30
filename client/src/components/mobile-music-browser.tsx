@@ -99,8 +99,8 @@ export function MobileMusicBrowser({
     );
   }
 
-  // Reduced logging to prevent spam
-  React.useEffect(() => {
+  // Debug logging (can be removed when confirmed working)
+  useEffect(() => {
     console.log('🎵 MobileMusicBrowser updated:', musicLibrary.length, 'songs');
   }, [musicLibrary.length]);
 
