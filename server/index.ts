@@ -67,7 +67,7 @@ app.use((req, res, next) => {
   const port = process.env.PORT || 3000;
   const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : 'localhost';
   
-  server.listen(port, host, () => {
+  server.listen(Number(port), host, () => {
     log(`serving on http://${host}:${port}`);
     if (host === 'localhost') {
       console.log(`\nTo test from your phone, use: http://192.168.254.122:${port}`);
