@@ -32,7 +32,6 @@ export class MemStorage implements IStorage {
     this.queueItems = new Map();
     this.currentRoomId = 1;
     this.currentQueueItemId = 1;
-    this.loadData();
   }
 
   async createRoom(insertRoom: InsertRoom): Promise<Room> {
@@ -63,10 +62,20 @@ export class MemStorage implements IStorage {
   async addToQueue(insertItem: InsertQueueItem): Promise<QueueItem> {
     const id = this.currentQueueItemId++;
     const item: QueueItem = {
-      ...insertItem,
       id,
-      songAlbum: insertItem.songAlbum || null,
-      duration: insertItem.duration || null,
+      roomId: insertItem.roomId,
+      songTitle: insertItem.songTitle,
+      songArtist: insertItem.songArtist,
+      songAlbum: insertItem.songAlbum ?? null,
+      filePath: insertItem.filePath,
+      duration: insertItem.duration ?? null,
+      trackNumber: insertItem.trackNumber ?? null,
+      genre: insertItem.genre ?? null,
+      year: insertItem.year ?? null,
+      albumArt: insertItem.albumArt ?? null,
+      requestedBy: insertItem.requestedBy,
+      position: insertItem.position,
+      votes: insertItem.votes ?? 0,
       createdAt: new Date(),
     };
     this.queueItems.set(id, item);
