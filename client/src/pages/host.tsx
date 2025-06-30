@@ -242,8 +242,6 @@ export default function Host() {
       <Button asChild variant="outline" className="w-full min-h-[48px]">
         <Link href="/guest">Switch to Guest View</Link>
       </Button>
-
-      <ConnectionStatus />
     </div>
   );
 }
