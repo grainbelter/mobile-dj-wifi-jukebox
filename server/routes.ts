@@ -129,18 +129,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const fs = await import('fs');
       const folderPath = req.query.path as string || './';
       
-      const items = await fs.promises.readdir(folderPath, { withFileTypes: true });
+      console.log(`📁 Browsing folder: ${folderPath}`);
+      
+      // Normalize the path
+      const normalizedPath = path.resolve(folderPath);
+      
+      const items = await fs.promises.readdir(normalizedPath, { withFileTypes: true });
       const folders = items
-        .filter(item => item.isDirectory())
+        .filter(item => item.isDirectory() && !item.name.startsWith('.'))
         .map(item => ({
           name: item.name,
-          path: path.join(folderPath, item.name)
-        }));
+          path: path.join(folderPath, item.name),
+          isDirectory: true
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
       
+      console.log(`✅ Found ${folders.length} folders in ${folderPath}`);
       res.json(folders);
     } catch (error) {
       console.error('Error browsing folders:', error);
-      res.status(500).json({ message: "Failed to browse folders" });
+      res.status(500).json({ 
+        message: "Failed to browse folders", 
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
     }
   });
 

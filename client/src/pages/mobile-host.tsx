@@ -7,6 +7,7 @@ import { Separator } from '@/components/ui/separator';
 import { MobileMusicPlayer } from '@/components/mobile-music-player';
 import { MobileQueue } from '@/components/mobile-queue';
 import { MobileMusicBrowser } from '@/components/mobile-music-browser';
+import { FolderBrowser } from '@/components/folder-browser';
 import { mobileMusicLoader, MobileMusic } from '@/lib/mobile-music-loader';
 import { wsManager } from '@/lib/websocket';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -46,6 +47,7 @@ export default function MobileHost() {
   const [searchQuery, setSearchQuery] = useState('');
   const [addedSongs, setAddedSongs] = useState<Set<string>>(new Set());
   const [musicFolderPath, setMusicFolderPath] = useState('./songs');
+  const [showFolderBrowser, setShowFolderBrowser] = useState(false);
   const { toast } = useToast();
 
   // Auto-load default music library on mount
@@ -174,25 +176,21 @@ export default function MobileHost() {
     }
   };
 
-  const handleBrowseFolder = async () => {
-    try {
-      // For web browsers, we'll use the server's file system API
-      const response = await fetch('/api/browse-folders');
-      const folders = await response.json();
-      
-      // For now, show a simple prompt - in a real mobile app this would open a folder picker
-      const selectedPath = prompt('Enter music folder path:', musicFolderPath);
-      if (selectedPath) {
-        setMusicFolderPath(selectedPath);
-      }
-    } catch (error) {
-      console.error('Error browsing folders:', error);
-      toast({
-        title: "Browse failed",
-        description: "Could not browse folders",
-        variant: "destructive",
-      });
-    }
+  const handleBrowseFolder = () => {
+    setShowFolderBrowser(true);
+  };
+
+  const handleFolderSelect = (selectedPath: string) => {
+    setMusicFolderPath(selectedPath);
+    setShowFolderBrowser(false);
+    toast({
+      title: "Folder selected",
+      description: `Selected: ${selectedPath}`,
+    });
+  };
+
+  const handleBrowserCancel = () => {
+    setShowFolderBrowser(false);
   };
 
   const handleScanFolder = async () => {
@@ -667,6 +665,19 @@ export default function MobileHost() {
           )}
         </div>
       </div>
+
+      {/* Folder Browser Modal */}
+      {showFolderBrowser && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="w-full max-w-2xl">
+            <FolderBrowser
+              onFolderSelect={handleFolderSelect}
+              onCancel={handleBrowserCancel}
+              initialPath={musicFolderPath}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
