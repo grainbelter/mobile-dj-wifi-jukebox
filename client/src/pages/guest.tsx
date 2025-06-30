@@ -30,11 +30,11 @@ export default function Guest() {
   const { toast } = useToast();
 
   // Fetch music library
-  const { data: musicLibrary = fallbackSongs, isLoading: libraryLoading } = useQuery({
+  const { data: musicLibrary = [], isLoading: libraryLoading } = useQuery<Song[]>({
     queryKey: ["/api/music/library"],
-    enabled: !!currentRoom, // Only fetch when in a room
-    refetchOnWindowFocus: false,
+    enabled: !!currentRoom, // Only load when in a room
   });
+
 
   useEffect(() => {
     wsManager.connect();
@@ -178,7 +178,7 @@ export default function Guest() {
           <Link href="/host">Switch to Host View</Link>
         </Button>
 
-        <ConnectionStatus />
+        {/* Connection status would go here */}
       </div>
     );
   }
