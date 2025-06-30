@@ -69,7 +69,7 @@ export default function MobileHost() {
             albumArt: song.albumArt
           }));
           console.log('🎵 Transformed to mobile format:', mobileLibrary);
-          setMusicLibrary(mobileLibrary);
+          setMusicLibrary([...mobileLibrary]); // Create new array reference for React
           console.log(`📚 Set music library state with ${mobileLibrary.length} songs`);
         } else {
           console.error('❌ Failed to load library, response not ok:', response.status);
@@ -356,6 +356,11 @@ export default function MobileHost() {
     setCurrentTrackIndex(0);
   };
 
+  // Debug: Monitor musicLibrary state changes
+  useEffect(() => {
+    console.log('🔄 musicLibrary state updated:', musicLibrary.length, musicLibrary);
+  }, [musicLibrary]);
+
   // Load music library on component mount
   useEffect(() => {
     loadMusicLibrary();
@@ -608,9 +613,9 @@ export default function MobileHost() {
               {/* Music Browser */}
               <div>
                 <p className="text-xs text-gray-500 mb-2">Debug: Library has {musicLibrary.length} songs</p>
-                <p className="text-xs text-blue-500 mb-2">Current tab: {activeTab}</p>
+                <p className="text-xs text-blue-500 mb-2">Current tab: {currentView}</p>
                 <p className="text-xs text-green-500 mb-2">Component mounted: {Date.now()}</p>
-                {activeTab === 'library' && (
+                {currentView === 'library' && (
                   <MobileMusicBrowser
                     key={`library-${musicLibrary.length}`} // Force re-render when library changes
                     musicLibrary={musicLibrary}

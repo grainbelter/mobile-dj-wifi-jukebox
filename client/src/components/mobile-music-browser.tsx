@@ -100,6 +100,12 @@ export function MobileMusicBrowser({
   }
 
   console.log('🎵 MobileMusicBrowser received:', musicLibrary.length, 'songs');
+  console.log('📊 MobileMusicBrowser props:', { 
+    musicLibrary, 
+    length: musicLibrary?.length,
+    isLoading,
+    searchQuery 
+  });
 
   if (musicLibrary.length === 0) {
     return (
