@@ -52,9 +52,11 @@ export default function MobileHost() {
   useEffect(() => {
     const loadDefaultLibrary = async () => {
       try {
-        const response = await fetch('/api/music/library');
+        console.log('🔄 Loading music library...');
+        const response = await fetch('/api/music/library?' + Date.now()); // Force cache bust
         if (response.ok) {
           const serverLibrary = await response.json();
+          console.log('📥 Server response:', serverLibrary);
           // Transform server format to mobile format
           const mobileLibrary: MobileMusic[] = serverLibrary.map((song: any) => ({
             id: song.fileName || `${song.title}-${song.artist}`,
@@ -66,11 +68,14 @@ export default function MobileHost() {
             duration: song.duration,
             albumArt: song.albumArt
           }));
+          console.log('🎵 Transformed to mobile format:', mobileLibrary);
           setMusicLibrary(mobileLibrary);
-          console.log(`📚 Loaded ${mobileLibrary.length} songs from library:`, mobileLibrary);
+          console.log(`📚 Set music library state with ${mobileLibrary.length} songs`);
+        } else {
+          console.error('❌ Failed to load library, response not ok:', response.status);
         }
       } catch (error) {
-        console.log('No default library found, ready to scan');
+        console.error('❌ Error loading library:', error);
       }
     };
     loadDefaultLibrary();
@@ -601,14 +606,17 @@ export default function MobileHost() {
               </Card>
 
               {/* Music Browser */}
-              <MobileMusicBrowser
-                musicLibrary={musicLibrary}
-                onAddToQueue={addToQueue}
-                addedSongs={addedSongs}
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-                isLoading={isLoadingMusic}
-              />
+              <div>
+                <p className="text-xs text-gray-500 mb-2">Debug: Library has {musicLibrary.length} songs</p>
+                <MobileMusicBrowser
+                  musicLibrary={musicLibrary}
+                  onAddToQueue={addToQueue}
+                  addedSongs={addedSongs}
+                  searchQuery={searchQuery}
+                  onSearchChange={setSearchQuery}
+                  isLoading={isLoadingMusic}
+                />
+              </div>
             </>
           )}
 

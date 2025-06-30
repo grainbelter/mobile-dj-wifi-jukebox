@@ -99,6 +99,8 @@ export function MobileMusicBrowser({
     );
   }
 
+  console.log('🎵 MobileMusicBrowser received:', musicLibrary.length, 'songs');
+
   if (musicLibrary.length === 0) {
     return (
       <Card>
