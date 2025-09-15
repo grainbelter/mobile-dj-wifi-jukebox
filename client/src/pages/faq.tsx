@@ -83,7 +83,15 @@ export default function FAQ() {
               <div className="border-l-4 border-purple-500 pl-4">
                 <h4 className="font-semibold">1. Download & Install</h4>
                 <p className="text-gray-700 dark:text-gray-300">
-                  Download the Mobile DJ APK file and install it on your spare Android phone. 
+                  <a 
+                    href="https://github.com/your-username/mobile-dj-wifi-jukebox/releases/latest/download/app-debug.apk" 
+                    className="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium mr-3 mb-2"
+                    download
+                  >
+                    📱 Download Mobile DJ APK
+                  </a>
+                  <br />
+                  Download and install the Mobile DJ APK file on your spare Android phone. 
                   You may need to enable "Install from Unknown Sources" in your phone's security settings.
                 </p>
               </div>
