@@ -42,6 +42,7 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
     };
     this.rooms.set(id, room);
+    await this.saveData();
     return room;
   }
 
@@ -57,6 +58,7 @@ export class MemStorage implements IStorage {
         this.queueItems.delete(itemId);
       }
     }
+    await this.saveData();
   }
 
   async addToQueue(insertItem: InsertQueueItem): Promise<QueueItem> {

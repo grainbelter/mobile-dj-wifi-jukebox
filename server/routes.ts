@@ -62,8 +62,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(room);
     } catch (error) {
       console.error('❌ Error creating room:', error);
-      console.error('❌ Error stack:', error.stack);
-      res.status(500).json({ message: error.message || "Failed to create room" });
+      console.error('❌ Error stack:', error instanceof Error ? error.stack : 'No stack trace');
+      res.status(500).json({ message: error instanceof Error ? error.message : "Failed to create room" });
     }
   });
 
@@ -329,9 +329,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 id: item.id,
                 songTitle: item.songTitle,
                 songArtist: item.songArtist,
-                songAlbum: item.songAlbum,
+                songAlbum: item.songAlbum || undefined,
                 filePath: item.filePath,
-                duration: item.duration,
+                duration: item.duration || undefined,
                 requestedBy: item.requestedBy,
                 position: item.position,
               }))
@@ -380,9 +380,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 id: item.id,
                 songTitle: item.songTitle,
                 songArtist: item.songArtist,
-                songAlbum: item.songAlbum,
+                songAlbum: item.songAlbum || undefined,
                 filePath: item.filePath,
-                duration: item.duration,
+                duration: item.duration || undefined,
                 requestedBy: item.requestedBy,
                 position: item.position,
               }))
