@@ -8,6 +8,7 @@ import Host from "@/pages/host";
 import Guest from "@/pages/guest";
 import MobileHost from "@/pages/mobile-host";
 import GuestLanding from "@/pages/guest-landing";
+import FAQ from "@/pages/faq";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/mobile-host" component={MobileHost} />
       <Route path="/host" component={Host} />
       <Route path="/guest" component={Guest} />
+      <Route path="/faq" component={FAQ} />
       <Route component={NotFound} />
     </Switch>
   );

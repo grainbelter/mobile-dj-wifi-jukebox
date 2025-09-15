@@ -108,9 +108,20 @@ export default function GuestLanding() {
           </Button>
         </div>
 
+        {/* Help Link */}
+        <div className="text-center">
+          <Button 
+            variant="ghost" 
+            onClick={() => setLocation('/faq')}
+            className="text-sm text-purple-600 hover:text-purple-700"
+          >
+            📋 How does this work? (FAQ)
+          </Button>
+        </div>
+
         {/* Footer */}
         <div className="text-center text-xs text-gray-500 dark:text-gray-400">
-          <p>JukGo - Collaborative Music Jukebox</p>
+          <p>Mobile DJ - WiFi Jukebox</p>
           <p>Connect. Queue. Enjoy.</p>
         </div>
       </div>
