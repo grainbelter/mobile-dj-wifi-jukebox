@@ -84,7 +84,7 @@ export default function FAQ() {
                 <h4 className="font-semibold">1. Download & Install</h4>
                 <p className="text-gray-700 dark:text-gray-300">
                   <a 
-                    href="https://github.com/your-username/mobile-dj-wifi-jukebox/releases/latest/download/app-debug.apk" 
+                    href="https://github.com/grainbelter/mobile-dj-wifi-jukebox/releases/latest/download/app-debug.apk" 
                     className="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium mr-3 mb-2"
                     download
                   >
